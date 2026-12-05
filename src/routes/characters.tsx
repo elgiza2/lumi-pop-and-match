@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/experience/PageHeader";
 import { useCharacter } from "@/components/experience/ThemeProvider";
 import { characters, experienceHead } from "@/lib/experience";
+import { Companion } from "@/components/experience/Companion";
 const Avatar = lazy(() => import("@/components/experience/CharacterAvatar"));
 export const Route = createFileRoute("/characters")({
   head: () =>
@@ -22,7 +23,7 @@ function CharactersPage() {
     <CharacterCollection />
   ) : (
     <AppScreen>
-      <PageHeader title="Your world. Your character." />
+      <PageHeader title="Characters" />
     </AppScreen>
   );
 }
@@ -50,17 +51,14 @@ function CharacterCollection() {
   const current = characters[index] ?? characters[0];
   return (
     <AppScreen>
-      <PageHeader title="Your world. Your character." subtitle="The collection" />
+      <PageHeader title="Characters" subtitle="A new character. A whole new world." />
+      <div className="collection-heading"><span>THE ORIGINALS</span><span>{String(index + 1).padStart(2, "0")} / 05</span></div>
       <section className="character-stage" data-enter>
         <div className="character-carousel" ref={emblaRef}>
           <div className="flex">
             {characters.map((item, i) => (
               <div className={`character-slide ${index === i ? "is-selected" : ""}`} key={item.id}>
-                <ClientOnly fallback={<div className="avatar-placeholder" />}>
-                  <Suspense fallback={<div className="avatar-placeholder" />}>
-                    <Avatar type={item.id} size={260} paused={index !== i} />
-                  </Suspense>
-                </ClientOnly>
+                <Companion type={item.id} size={300} paused={index !== i} />
               </div>
             ))}
           </div>
@@ -106,10 +104,10 @@ function CharacterCollection() {
           </Button>
         </div>
       </section>
-      <div className="selected-character">
+      <div className="selected-character" role="status">
         <Check className="size-4 text-success" />
         <span>{current.name} selected</span>
-        <span className="ml-auto text-xs text-muted-foreground">Saved</span>
+        <span className="ml-auto text-xs text-muted-foreground">Active</span>
       </div>
       <section className="feature-rows" aria-label="Character features">
         <div>

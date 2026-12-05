@@ -47,3 +47,4 @@ use the editor.
 - The experience uses a root-mounted character theme provider and React Bits Heatwave; keep browser-only avatars and WebGL lazy behind ClientOnly so SSR remains safe.
 - Main navigation has five destinations; referrals and tasks share a reusable task section, and financial entitlements must not be granted by preview interactions.
 - Campaign countdowns use a fixed shared start timestamp, never a per-visitor start, so reloads preserve the listing deadline.
+- Render avatars through the shared client-only Companion boundary using the library's native palette; background colors must not darken character artwork.

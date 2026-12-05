@@ -27,11 +27,8 @@ export function PageHeader({
           </Button>
         )}
         <div>
-          <p className="brand-eyebrow">
-            <Sparkles className="size-3" /> LUMI
-          </p>
           <h1>{title}</h1>
-          {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
+          {subtitle && <p className="header-subtitle">{subtitle}</p>}
         </div>
       </div>
       <Button

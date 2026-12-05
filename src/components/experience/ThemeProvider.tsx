@@ -13,14 +13,14 @@ import { characters, type CharacterId } from "@/lib/experience";
 const Heatwave = lazy(() => import("@/components/effects/Heatwave.jsx"));
 const ThemeContext = createContext<{ ready: boolean; character: CharacterId; select: (id: CharacterId) => void }>({
   ready: false,
-  character: "drop",
+  character: "clover",
   select: () => {},
 });
 export const useCharacter = () => useContext(ThemeContext);
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const select = useCallback((id: CharacterId) => setCharacter(id), []);
-  const [character, setCharacter] = useState<CharacterId>("drop");
+  const [character, setCharacter] = useState<CharacterId>("clover");
   const [colors, setColors] = useState<string[]>([]);
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
@@ -35,6 +35,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return () => media.removeEventListener("change", sync);
   }, []);
   useEffect(() => {
+    if (!ready) return;
     const selected = characters.find((x) => x.id === character);
     document.documentElement.dataset["character"] = selected?.theme ?? "aqua";
     localStorage.setItem("lumi-character", character);
@@ -42,7 +43,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setColors(
       ["--wave-one", "--wave-two", "--wave-three"].map((x) => style.getPropertyValue(x).trim()),
     );
-  }, [character]);
+  }, [character, ready]);
   return (
     <ThemeContext.Provider value={{ ready, character, select }}>
       <div className="heatwave-background" aria-hidden="true">
@@ -51,10 +52,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
             {colors.length > 0 && (
               <Heatwave
                 colors={colors}
-                speed={reduced ? 0 : 0.35}
-                grain={0.035}
-                heat={0.7}
-                opacity={0.75}
+                speed={reduced ? 0 : 0.55}
+                grain={0.015}
+                heat={0.9}
+                opacity={1}
                 intro={false}
                 mouseInteraction={!reduced}
               />
