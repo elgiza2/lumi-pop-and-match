@@ -24,7 +24,7 @@ export function BottomNav() {
       aria-label="Main navigation"
       className={`stone-dock-wrap character-dock ${collapsed ? "is-collapsed" : ""}`}
     >
-      {collapsed && (
+      {characterPage && expanded && (
         <Button
           variant="secondary"
           size="icon"
@@ -36,7 +36,7 @@ export function BottomNav() {
           {collapsed ? <Sparkles /> : <ChevronDown />}
         </Button>
       )}
-      <div className="stone-dock" inert={collapsed}>
+      <div className="stone-dock">
         {activeIndex >= 0 && (
           <span
             aria-hidden="true"
@@ -70,7 +70,7 @@ export function BottomNav() {
                     to={item.to}
                     activeOptions={{ exact: true }}
                     aria-label={item.label}
-                    tabIndex={collapsed ? -1 : 0}
+                    onClick={(event) => { if (collapsed) { event.preventDefault(); setExpanded(true); } }}
                   >
                     <item.icon className="size-5" />
                     <span>{item.label}</span>

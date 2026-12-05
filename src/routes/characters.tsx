@@ -32,10 +32,12 @@ import {
 import { useCharacter } from "@/components/experience/ThemeProvider";
 import { characters, experienceHead } from "@/lib/experience";
 import { characterPurchase } from "@/lib/character-purchase";
+import { GramIcon } from "@/components/gram/GramIcon";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Companion } from "@/components/experience/Companion";
 export const Route = createFileRoute("/characters")({
   head: () =>
-    experienceHead("Characters", "Explore your LUMI companions and their signature worlds."),
+    experienceHead("Characters", "Explore your CEYO companions and their signature worlds."),
   component: CharactersPage,
 });
 const featureIcons = [Heart, Wind, Sparkles, Zap, Shield];
@@ -108,29 +110,11 @@ function CharacterCollection() {
                   <Companion type={item.id} size={320} paused={i !== index} />
                 </div>
                 <h1>{item.name}</h1>
-                <div className="character-perks" aria-label={`${item.name} features`}>
-                  <span title="Signature theme" aria-label="Signature theme">
-                    <Palette />
-                  </span>
-                  <span title="Mining boost · coming soon" aria-label="Mining boost · coming soon">
-                    <Zap />
-                  </span>
-                  <span
-                    title="Special ability · coming soon"
-                    aria-label="Special ability · coming soon"
-                  >
-                    <Feature />
-                  </span>
-                  {extraPerks.slice(i % 4, (i % 4) + 3).map((Icon, perkIndex) => (
-                    <span
-                      key={perkIndex}
-                      title="Bonus ability · coming soon"
-                      aria-label="Bonus ability · coming soon"
-                    >
-                      <Icon />
-                    </span>
+                <TooltipProvider><div className="character-perks" aria-label={`${item.name} features`}>
+                  {[{ Icon: Palette, label: "Signature theme" }, { Icon: Zap, label: "Mining boost · coming soon" }, { Icon: Feature, label: "Special ability · coming soon" }, ...extraPerks.slice(i % 4, (i % 4) + 4).map(Icon => ({ Icon, label: "Bonus ability · coming soon" }))].map(({Icon, label}, perkIndex) => (
+                    <Tooltip key={perkIndex}><TooltipTrigger asChild><Button variant="ghost" size="icon" className="perk-symbol" aria-label={label}><Icon /></Button></TooltipTrigger><TooltipContent>{label}</TooltipContent></Tooltip>
                   ))}
-                </div>
+                </div></TooltipProvider>
                 {offer.free ? (
                   <Button variant="ghost" className="character-buy is-free" disabled>
                     <Check /> Free
@@ -141,7 +125,7 @@ function CharacterCollection() {
                     tabIndex={i === index ? 0 : -1}
                     onClick={() => setPurchaseOpen(true)}
                   >
-                    <ShoppingBag /> Buy <span>{offer.price.toLocaleString("en-US")} GRAM</span>
+                    Buy <span><GramIcon className="size-5" /> {offer.price.toLocaleString("en-US")}</span>
                   </Button>
                 )}
               </article>
@@ -192,7 +176,7 @@ function CharacterCollection() {
             <DialogDescription>Purchases and abilities are coming soon.</DialogDescription>
           </DialogHeader>
           <Button disabled>
-            <ShoppingBag /> Buy with GRAM
+            <GramIcon className="size-5" /> Buy with GRAM
           </Button>
         </DialogContent>
       </Dialog>

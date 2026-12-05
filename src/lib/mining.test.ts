@@ -28,8 +28,8 @@ import { PAYMENT_ADDRESS, serverPurchaseTx } from "./payments";
 const ready = { balance: 150, feePaid: true, referrals: 3, adsWatched: 2 };
 
 describe("withdrawal rules", () => {
-  it("uses LUMI as the coin symbol and retains withdrawal rules", () => {
-    expect(COIN_SYMBOL).toBe("LUMI");
+  it("uses CEYO as the coin symbol and retains withdrawal rules", () => {
+    expect(COIN_SYMBOL).toBe("CEYO");
     expect(MIN_WITHDRAWAL).toBe(150);
     expect(checkWithdrawal({ ...ready, balance: 149.99 }).nextStep).toBe("balance");
     expect(checkWithdrawal({ ...ready, balance: 150 }).allowed).toBe(true);

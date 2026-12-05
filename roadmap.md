@@ -95,3 +95,10 @@
 - [x] Verify mobile/desktop interactions and relevant tests, then commit
 - [ ] Activate character purchases and actual abilities — deferred with database work; catalogue remains display-only
 - [x] Expand character collection with paid prices spanning 3–5000 GRAM and varied display-only abilities
+
+## CEYO page refinement
+- [ ] Compact navigation with all five destinations visible; polish character perks and GRAM purchase icon
+- [ ] Simplify home, Pass, rankings, wallet and spin; improve page transitions
+- [ ] Simplify tasks and invitation actions; add task submission entry
+- [ ] Verify screens and tests; save changes
+- [ ] Connect custom task images, Pass conditions, task campaign rewards and referral spins — database work was deferred; reward definition needs confirmation

@@ -14,7 +14,7 @@ import { toast } from "sonner";
 import { Companion } from "@/components/experience/Companion";
 export const Route = createFileRoute("/refer")({
   head: () =>
-    experienceHead("Earn", "Invite your friends and complete community tasks to earn LUMI."),
+    experienceHead("Earn", "Invite your friends and complete community tasks to earn CEYO."),
   loader: ({ context }) => context.queryClient.ensureQueryData(pricesQuery),
   component: ReferPage,
 });
@@ -89,11 +89,11 @@ function ReferPage() {
                   if (!link) return;
                   haptic("medium");
                   openTelegramLink(
-                    `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Join me on LUMI.")}`,
+                    `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Join me on CEYO.")}`,
                   );
                 }}
               >
-                <Send /> Invite
+                Invite
               </Button>
               <Button
                 variant="secondary"
@@ -120,7 +120,7 @@ function ReferPage() {
                 <strong className="text-gold">
                   {(referrals.data?.earnedCoins ?? 0).toFixed(1)}
                 </strong>
-                <small>LUMI earned</small>
+                <small>CEYO earned</small>
               </div>
             </div>
             <h2 className="section-label">YOUR REFERRALS</h2>

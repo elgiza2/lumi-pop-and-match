@@ -36,20 +36,20 @@ import {
 import { shortAddress, withdrawalFeeTx } from "@/lib/payments";
 import { rewardImages } from "@/lib/reward-images";
 import { haptic } from "@/lib/telegram";
-import walletArtwork from "@/assets/rebuild/wallet.webp.asset.json";
+
 
 export const Route = createFileRoute("/wallet")({
   head: () => ({
     meta: [
-      { title: "Wallet — LUMI Miner" },
+      { title: "Wallet — CEYO" },
       {
         name: "description",
-        content: "Convert LUMI to GRAM at live prices and withdraw to your TON wallet.",
+        content: "Your CEYO and GRAM assets and withdraw to your TON wallet.",
       },
-      { property: "og:title", content: "Wallet — LUMI Miner" },
+      { property: "og:title", content: "Wallet — CEYO" },
       {
         property: "og:description",
-        content: "Convert LUMI to GRAM at live prices and withdraw to your TON wallet.",
+        content: "Your CEYO and GRAM assets and withdraw to your TON wallet.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -98,13 +98,8 @@ function WalletPage() {
 
   return (
     <AppScreen>
-      <PageHeader title="Your wallet" subtitle="On the TON network" back />
+      <PageHeader title="Wallet" back />
       <section className="wallet-overview" data-enter>
-        <img
-          className="wallet-artwork"
-          src={walletArtwork.url}
-          alt="Blue wallet and floating coins"
-        />
         <p>GRAM balance</p>
         <h2>
           <GramIcon className="size-11" />
@@ -126,7 +121,7 @@ function WalletPage() {
             {address ? "TON" : "OFF"}
           </span>
         </p>
-        <div className="mx-auto mt-8 grid max-w-sm grid-cols-3 gap-2">
+        <div className="mx-auto mt-8 grid max-w-sm grid-cols-2 gap-4">
           <Action
             label="Withdraw"
             onClick={() => {
@@ -145,15 +140,6 @@ function WalletPage() {
           >
             <ArrowDownUp className="h-6 w-6" />
           </Action>
-          <Action
-            label="Verify"
-            onClick={() => {
-              haptic("light");
-              setSheet("withdraw");
-            }}
-          >
-            <ShieldCheck className="h-6 w-6" />
-          </Action>
         </div>
       </section>
 
@@ -161,9 +147,6 @@ function WalletPage() {
         <h2 className="inline-flex items-center gap-1 font-display text-xl font-bold">
           Assets <ChevronRight className="h-5 w-5 text-muted-foreground" />
         </h2>
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-success">
-          <span className="h-1.5 w-1.5 rounded-full bg-success animate-live" /> Live
-        </span>
       </div>
       <section className="stone-surface mt-3 overflow-hidden p-0" data-enter>
         <AssetRow
@@ -181,13 +164,6 @@ function WalletPage() {
           usd={coinsUsd}
         />
       </section>
-      <p className="mt-3 flex items-center justify-center gap-2 text-xs text-muted-foreground">
-        <Info className="h-3.5 w-3.5 shrink-0" />
-        {prices.coin && prices.gram
-          ? `${Math.round(prices.gram / prices.coin)} ${COIN_SYMBOL} ≈ 1 GRAM`
-          : "Live rates"}
-      </p>
-
       <ConvertSheet
         open={sheet === "convert"}
         onClose={() => setSheet(null)}

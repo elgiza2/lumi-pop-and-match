@@ -3,7 +3,7 @@
  * convert it to GRAM at live market prices, then withdraw GRAM. Pure functions so they can be tested.
  */
 
-export const COIN_SYMBOL = "LUMI";
+export const COIN_SYMBOL = "CEYO";
 
 export const SESSION_MS = 2 * 60 * 60 * 1000; // one mining session = 2h
 export const FREE_SESSION_REWARD = 0.5; // COIN per free session (no server)

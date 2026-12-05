@@ -80,9 +80,9 @@ export function channelUsername(value: string) {
 export function experienceHead(title: string, description: string) {
   return {
     meta: [
-      { title: `${title} — LUMI` },
+      { title: `${title} — CEYO` },
       { name: "description", content: description },
-      { property: "og:title", content: `${title} — LUMI` },
+      { property: "og:title", content: `${title} — CEYO` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -15,7 +15,7 @@ export function AppScreen({ children, home = false }: { children: ReactNode; hom
         { opacity: 0, transform: "translateY(10px) scale(0.992)" },
         { opacity: 1, transform: "translateY(0) scale(1)" },
       ],
-      { duration: 180, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
+      { duration: 360, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
     );
     const animations = Array.from(screen.current?.querySelectorAll("[data-enter]") ?? []).map(
       (element, index) =>
@@ -25,7 +25,7 @@ export function AppScreen({ children, home = false }: { children: ReactNode; hom
             { opacity: 1, transform: "translateY(0)" },
           ],
           {
-            duration: 220,
+            duration: 360,
             delay: Math.min(index, 4) * 20,
             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
             fill: "backwards",
