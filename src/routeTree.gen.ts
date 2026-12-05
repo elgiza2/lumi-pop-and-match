@@ -11,9 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R101RouteImport } from './routes/101'
+import { Route as CharactersRouteImport } from './routes/characters'
 import { Route as GamesRouteImport } from './routes/games'
+import { Route as PassRouteImport } from './routes/pass'
+import { Route as RanksRouteImport } from './routes/ranks'
 import { Route as ReferRouteImport } from './routes/refer'
 import { Route as ServersRouteImport } from './routes/servers'
+import { Route as SpinRouteImport } from './routes/spin'
 import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as TonconnectManifestDotjsonRouteImport } from './routes/tonconnect-manifest[.]json'
 import { Route as WalletRouteImport } from './routes/wallet'
@@ -32,9 +36,24 @@ const R101Route = R101RouteImport.update({
   path: '/101',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CharactersRoute = CharactersRouteImport.update({
+  id: '/characters',
+  path: '/characters',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GamesRoute = GamesRouteImport.update({
   id: '/games',
   path: '/games',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PassRoute = PassRouteImport.update({
+  id: '/pass',
+  path: '/pass',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RanksRoute = RanksRouteImport.update({
+  id: '/ranks',
+  path: '/ranks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReferRoute = ReferRouteImport.update({
@@ -45,6 +64,11 @@ const ReferRoute = ReferRouteImport.update({
 const ServersRoute = ServersRouteImport.update({
   id: '/servers',
   path: '/servers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpinRoute = SpinRouteImport.update({
+  id: '/spin',
+  path: '/spin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TasksRoute = TasksRouteImport.update({
@@ -89,9 +113,13 @@ const ApiPublicTelegramWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/101': typeof R101Route
+  '/characters': typeof CharactersRoute
   '/games': typeof GamesRoute
+  '/pass': typeof PassRoute
+  '/ranks': typeof RanksRoute
   '/refer': typeof ReferRoute
   '/servers': typeof ServersRoute
+  '/spin': typeof SpinRoute
   '/tasks': typeof TasksRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wallet': typeof WalletRoute
@@ -103,9 +131,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/101': typeof R101Route
+  '/characters': typeof CharactersRoute
   '/games': typeof GamesRoute
+  '/pass': typeof PassRoute
+  '/ranks': typeof RanksRoute
   '/refer': typeof ReferRoute
   '/servers': typeof ServersRoute
+  '/spin': typeof SpinRoute
   '/tasks': typeof TasksRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wallet': typeof WalletRoute
@@ -118,9 +150,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/101': typeof R101Route
+  '/characters': typeof CharactersRoute
   '/games': typeof GamesRoute
+  '/pass': typeof PassRoute
+  '/ranks': typeof RanksRoute
   '/refer': typeof ReferRoute
   '/servers': typeof ServersRoute
+  '/spin': typeof SpinRoute
   '/tasks': typeof TasksRoute
   '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
   '/wallet': typeof WalletRoute
@@ -134,9 +170,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/101'
+    | '/characters'
     | '/games'
+    | '/pass'
+    | '/ranks'
     | '/refer'
     | '/servers'
+    | '/spin'
     | '/tasks'
     | '/tonconnect-manifest.json'
     | '/wallet'
@@ -148,9 +188,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/101'
+    | '/characters'
     | '/games'
+    | '/pass'
+    | '/ranks'
     | '/refer'
     | '/servers'
+    | '/spin'
     | '/tasks'
     | '/tonconnect-manifest.json'
     | '/wallet'
@@ -162,9 +206,13 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/101'
+    | '/characters'
     | '/games'
+    | '/pass'
+    | '/ranks'
     | '/refer'
     | '/servers'
+    | '/spin'
     | '/tasks'
     | '/tonconnect-manifest.json'
     | '/wallet'
@@ -177,9 +225,13 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R101Route: typeof R101Route
+  CharactersRoute: typeof CharactersRoute
   GamesRoute: typeof GamesRoute
+  PassRoute: typeof PassRoute
+  RanksRoute: typeof RanksRoute
   ReferRoute: typeof ReferRoute
   ServersRoute: typeof ServersRoute
+  SpinRoute: typeof SpinRoute
   TasksRoute: typeof TasksRoute
   TonconnectManifestDotjsonRoute: typeof TonconnectManifestDotjsonRoute
   WalletRoute: typeof WalletRoute
@@ -205,11 +257,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof R101RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/characters': {
+      id: '/characters'
+      path: '/characters'
+      fullPath: '/characters'
+      preLoaderRoute: typeof CharactersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/games': {
       id: '/games'
       path: '/games'
       fullPath: '/games'
       preLoaderRoute: typeof GamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pass': {
+      id: '/pass'
+      path: '/pass'
+      fullPath: '/pass'
+      preLoaderRoute: typeof PassRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ranks': {
+      id: '/ranks'
+      path: '/ranks'
+      fullPath: '/ranks'
+      preLoaderRoute: typeof RanksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/refer': {
@@ -224,6 +297,13 @@ declare module '@tanstack/react-router' {
       path: '/servers'
       fullPath: '/servers'
       preLoaderRoute: typeof ServersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spin': {
+      id: '/spin'
+      path: '/spin'
+      fullPath: '/spin'
+      preLoaderRoute: typeof SpinRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tasks': {
@@ -281,9 +361,13 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R101Route: R101Route,
+  CharactersRoute: CharactersRoute,
   GamesRoute: GamesRoute,
+  PassRoute: PassRoute,
+  RanksRoute: RanksRoute,
   ReferRoute: ReferRoute,
   ServersRoute: ServersRoute,
+  SpinRoute: SpinRoute,
   TasksRoute: TasksRoute,
   TonconnectManifestDotjsonRoute: TonconnectManifestDotjsonRoute,
   WalletRoute: WalletRoute,

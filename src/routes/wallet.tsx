@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AppScreen } from "@/components/gram/AppScreen";
+import { PageHeader } from "@/components/experience/PageHeader";
 import { GramMark } from "@/components/gram/GramMark";
 import { GramIcon } from "@/components/gram/GramIcon";
 import { Button } from "@/components/ui/button";
@@ -96,17 +97,21 @@ function WalletPage() {
 
   return (
     <AppScreen>
-      <section className="pt-4 text-center" data-enter>
-        <button
-          type="button"
+      <PageHeader title="Your wallet" subtitle="On the TON network" back />
+      <section className="wallet-overview" data-enter>
+        <p>GRAM balance</p>
+        <h2>
+          <GramIcon className="size-11" />
+          {state.gram.toFixed(3)}
+        </h2>
+        <p className="mb-5">{formatUsd(gramUsd + coinsUsd)} total assets</p>
+        <Button
           onClick={() => (address ? tonConnectUI.disconnect() : tonConnectUI.openModal())}
-          className="mx-auto inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 font-display text-sm font-bold text-primary-foreground shadow-peach"
+          className="primary-action px-8"
         >
-          <Wallet className="h-4 w-4" /> {address ? "Disconnect" : "Connect wallet"}
-        </button>
-        <p className="mt-7 font-display text-5xl font-extrabold tracking-tight tabular-nums">
-          {formatUsd(gramUsd + coinsUsd)}
-        </p>
+          <Wallet className="size-4" />
+          {address ? "Disconnect wallet" : "Connect wallet"}
+        </Button>
         <p className="mt-2 inline-flex items-center gap-2 font-mono text-sm text-muted-foreground">
           {address ? shortAddress(address) : "No wallet connected"}
           <span
@@ -163,7 +168,7 @@ function WalletPage() {
           usd={gramUsd}
         />
         <AssetRow
-          icon={<img src={rewardImages.coin.url} alt="" className="h-9 w-9 object-contain" />}
+          icon={<GramIcon className="h-9 w-9" />}
           name={COIN_SYMBOL}
           price={prices.coin}
           amount={state.coins.toFixed(2)}
@@ -220,16 +225,17 @@ function Action({
   children: ReactNode;
 }) {
   return (
-    <button
+    <Button
+      variant="ghost"
       type="button"
       onClick={onClick}
-      className="flex flex-col items-center gap-2 text-sm font-medium text-muted-foreground transition active:scale-95"
+      className="h-auto flex flex-col items-center gap-2 bg-transparent p-0 text-sm font-medium text-muted-foreground transition active:scale-95"
     >
       <span className="flex h-15 w-15 items-center justify-center rounded-full bg-secondary text-foreground">
         {children}
       </span>
       {label}
-    </button>
+    </Button>
   );
 }
 
@@ -432,9 +438,29 @@ function WithdrawSheet({
 
   const steps = [
     { id: "fee", label: "Verify wallet", detail: `${WITHDRAWAL_FEE} GRAM one-time`, done: feePaid },
-    { id: "invites", label: "Invite friends", detail: purchasedServer ? "Pengu NFT owner" : `${Math.min(referrals, WITHDRAWAL_REFERRALS)} / ${WITHDRAWAL_REFERRALS} verified`, done: check.invitesOk },
-    { id: "ads", label: "Watch ads", detail: `${Math.min(adsWatched, WITHDRAWAL_ADS)} / ${WITHDRAWAL_ADS}`, done: adsWatched >= WITHDRAWAL_ADS },
-    { id: "balance", label: asset === "LUMI" ? `Reach ${MIN_WITHDRAWAL} LUMI` : "Add GRAM balance", detail: asset === "LUMI" ? `${amount.toFixed(2)} / ${MIN_WITHDRAWAL} LUMI minimum` : "Convert LUMI to GRAM first", done: check.balanceOk },
+    {
+      id: "invites",
+      label: "Invite friends",
+      detail: purchasedServer
+        ? "Pengu NFT owner"
+        : `${Math.min(referrals, WITHDRAWAL_REFERRALS)} / ${WITHDRAWAL_REFERRALS} verified`,
+      done: check.invitesOk,
+    },
+    {
+      id: "ads",
+      label: "Watch ads",
+      detail: `${Math.min(adsWatched, WITHDRAWAL_ADS)} / ${WITHDRAWAL_ADS}`,
+      done: adsWatched >= WITHDRAWAL_ADS,
+    },
+    {
+      id: "balance",
+      label: asset === "LUMI" ? `Reach ${MIN_WITHDRAWAL} LUMI` : "Add GRAM balance",
+      detail:
+        asset === "LUMI"
+          ? `${amount.toFixed(2)} / ${MIN_WITHDRAWAL} LUMI minimum`
+          : "Convert LUMI to GRAM first",
+      done: check.balanceOk,
+    },
   ];
   const watchAd = async () => {
     setError(null);
@@ -452,10 +478,18 @@ function WithdrawSheet({
   return (
     <Sheet open={open} onClose={onClose} title="Withdraw">
       <div className="mt-4 space-y-2" role="radiogroup" aria-label="Withdrawal currency">
-        {([
-          { id: "GRAM" as const, balance: gramBalance.toFixed(3), icon: <GramIcon className="h-10 w-10" /> },
-          { id: "LUMI" as const, balance: stonBalance.toFixed(2), icon: <img src={rewardImages.coin.url} alt="" className="h-10 w-10 object-contain" /> },
-        ]).map((item) => {
+        {[
+          {
+            id: "GRAM" as const,
+            balance: gramBalance.toFixed(3),
+            icon: <GramIcon className="h-10 w-10" />,
+          },
+          {
+            id: "LUMI" as const,
+            balance: stonBalance.toFixed(2),
+            icon: <GramIcon className="h-10 w-10" />,
+          },
+        ].map((item) => {
           const active = item.id === asset;
           return (
             <button
@@ -469,9 +503,13 @@ function WithdrawSheet({
               {item.icon}
               <span className="min-w-0">
                 <span className="block font-display text-sm font-bold">{item.id}</span>
-                <span className="block truncate text-xs text-muted-foreground tabular-nums">Balance {item.balance}</span>
+                <span className="block truncate text-xs text-muted-foreground tabular-nums">
+                  Balance {item.balance}
+                </span>
               </span>
-              <span className={`flex h-6 w-6 items-center justify-center rounded-full border-2 ${active ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground/40"}`}>
+              <span
+                className={`flex h-6 w-6 items-center justify-center rounded-full border-2 ${active ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground/40"}`}
+              >
                 {active && <Check className="h-3.5 w-3.5" />}
               </span>
             </button>
@@ -480,7 +518,9 @@ function WithdrawSheet({
       </div>
 
       <div className="mt-5 text-center">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Available</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          Available
+        </p>
         <p className="mt-1 font-display text-4xl font-bold tabular-nums">
           {asset === "GRAM" ? gramBalance.toFixed(3) : stonBalance.toFixed(2)}
           <span className="ml-2 text-lg text-muted-foreground">{asset}</span>
@@ -507,32 +547,63 @@ function WithdrawSheet({
             Wallet: {address ? shortAddress(address) : "Not connected"}
           </p>
           <PrimaryButton onClick={address ? payFee : onConnect} disabled={paying}>
-            {paying ? <Loader2 className="h-5 w-5 animate-spin" /> : address ? <><GramIcon className="h-5 w-5" /> Pay {WITHDRAWAL_FEE} GRAM</> : <><Wallet className="h-5 w-5" /> Connect wallet</>}
+            {paying ? (
+              <Loader2 className="h-5 w-5 animate-spin" />
+            ) : address ? (
+              <>
+                <GramIcon className="h-5 w-5" /> Pay {WITHDRAWAL_FEE} GRAM
+              </>
+            ) : (
+              <>
+                <Wallet className="h-5 w-5" /> Connect wallet
+              </>
+            )}
           </PrimaryButton>
         </>
       )}
       {check.nextStep === "invites" && (
         <div className="grid grid-cols-2 gap-2">
-          <Link to="/refer" onClick={onClose} className="mt-4 flex h-12 items-center justify-center gap-1 rounded-xl bg-peach-gradient font-display text-sm font-bold text-primary-foreground shadow-peach">
+          <Link
+            to="/refer"
+            onClick={onClose}
+            className="mt-4 flex h-12 items-center justify-center gap-1 rounded-xl bg-peach-gradient font-display text-sm font-bold text-primary-foreground shadow-peach"
+          >
             <Users className="h-4 w-4" /> Invite
           </Link>
-          <Link to="/servers" onClick={onClose} className="mt-4 flex h-12 items-center justify-center gap-1 rounded-xl bg-secondary font-display text-sm font-bold">
+          <Link
+            to="/servers"
+            onClick={onClose}
+            className="mt-4 flex h-12 items-center justify-center gap-1 rounded-xl bg-secondary font-display text-sm font-bold"
+          >
             Buy NFT
           </Link>
         </div>
       )}
       {check.nextStep === "ads" && (
         <PrimaryButton onClick={watchAd} disabled={paying}>
-          {paying ? <Loader2 className="h-5 w-5 animate-spin" /> : <><Tv className="h-5 w-5" /> Watch ad</>}
+          {paying ? (
+            <Loader2 className="h-5 w-5 animate-spin" />
+          ) : (
+            <>
+              <Tv className="h-5 w-5" /> Watch ad
+            </>
+          )}
         </PrimaryButton>
       )}
       {check.nextStep === "balance" && (
-        <Link to="/" onClick={onClose} className="mt-4 flex h-12 w-full items-center justify-center rounded-xl bg-secondary font-display text-sm font-bold">
+        <Link
+          to="/"
+          onClick={onClose}
+          className="mt-4 flex h-12 w-full items-center justify-center rounded-xl bg-secondary font-display text-sm font-bold"
+        >
           Keep mining
         </Link>
       )}
       {check.nextStep === "ready" && (
-        <p role="status" className="mt-4 rounded-2xl bg-secondary/60 p-3 text-center text-sm text-muted-foreground">
+        <p
+          role="status"
+          className="mt-4 rounded-2xl bg-secondary/60 p-3 text-center text-sm text-muted-foreground"
+        >
           All steps complete. Withdrawal service unavailable right now.
         </p>
       )}

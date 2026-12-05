@@ -9,11 +9,11 @@ export function UserHeader({ balance }: { balance: number }) {
   const [user, setUser] = useState<TgUser | null>(null);
   useEffect(() => setUser(getTelegramUser()), []);
 
-  const name = user ? [user.first_name, user.last_name].filter(Boolean).join(" ") : "Miner";
-  const handle = user?.username ? `@${user.username}` : "LUMI Miner";
+  const name = user ? [user.first_name, user.last_name].filter(Boolean).join(" ") : "LUMI";
+  const handle = user?.username ? `@${user.username}` : "Welcome back";
 
   return (
-    <header className="mb-5 flex items-center justify-between gap-3 border-b border-border/70 pb-4" data-enter>
+    <header className="mb-5 flex items-center justify-between gap-3 pb-1" data-enter>
       <div className="flex min-w-0 items-center gap-2.5">
         {user?.photo_url ? (
           <img
@@ -40,7 +40,8 @@ export function UserHeader({ balance }: { balance: number }) {
           <GramMark className="h-3.5 w-3.5" />
         </span>
         <span className="max-w-[130px] truncate font-display text-xs font-bold tabular-nums">
-          {balance.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 })} <span className="text-primary">{COIN_SYMBOL}</span>
+          {balance.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 })}{" "}
+          <span className="text-primary">{COIN_SYMBOL}</span>
         </span>
         <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
       </Link>

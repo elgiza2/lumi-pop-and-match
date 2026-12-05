@@ -68,10 +68,16 @@
 - Instant navigation: cache data locally, preload images, keep background/glass
 
 ## My Age reference redesign
-- [ ] Build dark iOS-style shell and five-tab navigation
-- [ ] Mining home, image cards, spin, wallet and fixed 25-day countdown
-- [ ] Users/channels rankings, 30,000 GRAM contest split 15,000 each, verified channel addition and two daily posts
-- [ ] Ad-earned withdrawal pass
-- [ ] Combined referrals and tasks screen
-- [ ] Bot-avatar character carousel and app-wide Heatwave themes with server-owned boosts
-- [ ] Add tests, verify mobile/desktop flows and commit
+- [x] Build dark iOS-style shell and five-tab navigation
+- [x] Mining home, generated image cards, spin preview, wallet and fixed 25-day countdown
+- [x] Users/channels rankings UI, 30,000 GRAM contest split 15,000 each, channel draft and addition explanation
+- [x] Withdrawal pass design; no eligibility thresholds or entitlements added
+- [x] Combined referrals and tasks screen with existing verified actions
+- [x] Bot-avatar character carousel and app-wide animated Heatwave themes; selection persists
+- [x] 64 tests passed; mobile/desktop navigation, theme persistence, spin preview and wallet chooser verified
+- [x] Continue frontend only after user requested no more database work
+- [ ] Live channel registration/scoring and twice-daily publishing — deferred by user
+- [ ] Withdrawal-pass eligibility and reward spins — awaiting later user rules and server work
+- [ ] Character mining boosts and abilities — deferred by user
+- [ ] Channel schema policy/index follow-up — migration declined; existing service-only tables deny browser access
+- [x] Save requested changes with a descriptive commit

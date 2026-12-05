@@ -43,3 +43,7 @@ use the editor.
 - TON wallet metadata uses a public API manifest and public asset pointer icon; preview connections use the stable dev API because regular pages may be hosting-gated.
 - Query data for mining, tasks, prices and referrals is mirrored to localStorage (src/lib/query-cache.ts) so pages paint instantly; the server stays the source of truth and refreshes it.
 - The background video and noise filter render once in __root, never per page, so navigation doesn't reload them.
+
+- The experience uses a root-mounted character theme provider and React Bits Heatwave; keep browser-only avatars and WebGL lazy behind ClientOnly so SSR remains safe.
+- Main navigation has five destinations; referrals and tasks share a reusable task section, and financial entitlements must not be granted by preview interactions.
+- Campaign countdowns use a fixed shared start timestamp, never a per-visitor start, so reloads preserve the listing deadline.

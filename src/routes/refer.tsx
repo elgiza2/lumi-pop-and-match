@@ -1,175 +1,160 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Clock, Copy, Gift, Share, Users } from "lucide-react";
-import { useState, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { Users, ListChecks, Send, Copy, Check, ChevronRight } from "lucide-react";
 import { AppScreen } from "@/components/gram/AppScreen";
-import { GramMark } from "@/components/gram/GramMark";
-import { UserHeader } from "@/components/gram/UserHeader";
-import { useMining } from "@/hooks/use-mining";
+import { PageHeader } from "@/components/experience/PageHeader";
+import { TaskSection } from "@/components/experience/TaskSection";
+import { Button } from "@/components/ui/button";
 import { useReferrals } from "@/hooks/use-referrals";
-import { BOT_URL, inviteLink } from "@/lib/bot";
 import { pricesQuery, usePrices } from "@/lib/gram-price";
-import { COIN_SYMBOL, REFERRAL_USD, usdToCoins } from "@/lib/mining";
-import { rewardImages } from "@/lib/reward-images";
-import referArt from "@/assets/pengu/refer-penguins.webp.asset.json";
+import { inviteLink, BOT_URL } from "@/lib/bot";
+import { REFERRAL_USD } from "@/lib/mining";
+import { experienceHead } from "@/lib/experience";
 import { haptic, openTelegramLink } from "@/lib/telegram";
-
+import { toast } from "sonner";
 export const Route = createFileRoute("/refer")({
-  head: () => ({
-    meta: [
-      { title: "Invite friends — LUMI Miner" },
-      { name: "description", content: "Share your LUMI Miner invite link and view referral rewards." },
-      { property: "og:title", content: "Invite friends — LUMI Miner" },
-      { property: "og:description", content: "Share your LUMI Miner invite link and view referral rewards." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    experienceHead(
+      "Friends & Tasks",
+      "Invite your friends and complete community tasks to earn LUMI.",
+    ),
   loader: ({ context }) => context.queryClient.ensureQueryData(pricesQuery),
   component: ReferPage,
 });
-
 function ReferPage() {
   const prices = usePrices(Route.useLoaderData());
-  const perFriend = usdToCoins(REFERRAL_USD, prices.coin);
-  const { state } = useMining();
   const referrals = useReferrals();
-  const link = referrals.data ? inviteLink(referrals.data.userId) : null;
+  const [tab, setTab] = useState<"friends" | "tasks">("friends");
   const [copied, setCopied] = useState(false);
-
+  const link = referrals.data ? inviteLink(referrals.data.userId) : null;
   const copy = async () => {
     if (!link) return;
-    haptic("light");
     try {
       await navigator.clipboard.writeText(link);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      /* clipboard blocked */
+      toast.error("Could not copy the invite link.");
     }
   };
-
-  const share = () => {
-    if (!link) return;
-    haptic("medium");
-    const text = `Mine ${COIN_SYMBOL} with me and cash out in GRAM.`;
-    openTelegramLink(
-      `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`,
-    );
-  };
-
-  const earned = referrals.data?.earnedCoins ?? 0;
-
   return (
     <AppScreen>
-      <UserHeader balance={state.coins} />
-
-      <img src={referArt.url} alt="Two penguins sharing coins" width={1200} height={675} className="mb-4 aspect-[16/9] w-full rounded-[28px] border border-border object-cover" data-enter />
-      <section className="stone-surface game-banner p-5 sm:p-6" data-enter>
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h1 className="mt-1 font-display text-3xl font-bold">Invite Friends</h1>
-            <p className="mt-1 text-sm text-muted-foreground">Earn <span className="font-semibold text-accent">${REFERRAL_USD}</span> in {COIN_SYMBOL} per qualified friend</p>
-            <p className="mt-3 font-display text-3xl font-bold tabular-nums">
-              +{perFriend.toFixed(1)} <span className="text-symbol-gradient text-xl">{COIN_SYMBOL}</span>
-            </p>
-          </div>
-          <img src={rewardImages.gift.url} alt="" className="h-20 w-20 shrink-0 object-contain" />
-        </div>
-      </section>
-
-      <section className="mt-4 grid grid-cols-3 gap-2.5" data-enter>
-        <Stat icon={<Users className="h-4 w-4" />} value={referrals.data?.qualified ?? 0} label="QUALIFIED" highlight />
-        <Stat icon={<Clock className="h-4 w-4" />} value={referrals.data?.pending ?? 0} label="PENDING" />
-        <Stat icon={<GramMark className="h-4 w-4" />} value={Number(earned.toFixed(1))} label="EARNED" />
-      </section>
-
-      <section className="stone-surface mt-4 p-5" data-enter>
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Personal Invite Link</p>
-        <div className="mt-2.5 flex items-center gap-2 rounded-xl border border-border bg-background/70 p-2 pl-3.5">
-          <span className="min-w-0 flex-1 truncate font-mono text-xs sm:text-sm">
-            {link ?? (referrals.inTelegram ? "Loading your invite link…" : "Open in Telegram")}
-          </span>
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            onClick={copy}
-            disabled={!link}
-            className="h-9 shrink-0 rounded-lg px-3 text-xs font-bold"
-          >
-            {copied ? <Check className="h-3.5 w-3.5 text-success" /> : <Copy className="h-3.5 w-3.5" />}
-            {copied ? "Copied" : "Copy"}
-          </Button>
-        </div>
+      <PageHeader title="Better together" subtitle="Your friends. Your community." />
+      <div className="segmented-control" role="tablist" aria-label="Friends and tasks">
         <Button
-          type="button"
-          onClick={share}
-          disabled={!link}
-          className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-peach-gradient font-display font-bold text-primary-foreground shadow-peach transition active:scale-[0.98]"
+          role="tab"
+          aria-selected={tab === "friends"}
+          variant="ghost"
+          className={tab === "friends" ? "selected" : ""}
+          onClick={() => setTab("friends")}
         >
-          <Share className="h-4 w-4" /> Share Invite Link
+          <Users /> Friends
         </Button>
-      </section>
-
-      {!referrals.inTelegram && <Button variant="outline" className="mt-4 h-12 w-full rounded-xl" onClick={() => openTelegramLink(BOT_URL)}>Open Telegram bot <ChevronRightIcon /></Button>}
-      {referrals.error && <div role="alert" className="mt-4 text-sm text-destructive">{referrals.error.message}<Button variant="ghost" onClick={() => void referrals.refetch()}>Retry</Button></div>}
-      {(referrals.data?.awaitingPriceUsd ?? 0) > 0 && <p className="mt-4 text-sm text-muted-foreground">${referrals.data?.awaitingPriceUsd} awaiting {COIN_SYMBOL} market price.</p>}
-      {referrals.data && referrals.data.friends.length > 0 && <section className="stone-surface mt-4 p-5">
-        <h2 className="text-base font-bold">Recent friends · {referrals.data.total}</h2>
-        <ul className="mt-3 divide-y divide-border">{referrals.data.friends.map((friend, index) => <li key={`${friend.joinedAt}-${index}`} className="flex items-center justify-between gap-3 py-3 text-sm">
-          <span className="min-w-0 break-words">{friend.name || "Telegram friend"}</span>
-          <span className={`flex shrink-0 items-center gap-1 ${friend.qualified ? "text-success" : "text-muted-foreground"}`}>{friend.qualified ? <Check className="h-4 w-4" /> : <Clock className="h-4 w-4" />}{friend.qualified ? "Qualified" : "Pending verification"}</span>
-        </li>)}</ul>
-      </section>}
-
-      <section className="stone-surface mt-4 p-5" data-enter>
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">How it works</p>
-        <ol className="mt-3.5 grid gap-3 sm:grid-cols-3">
-          {[
-            "Share your link.",
-            "Your friend joins and withdraws.",
-            `Earn $${REFERRAL_USD} in ${COIN_SYMBOL}.`,
-          ].map((step, i) => (
-            <li key={step} className="flex items-start gap-3 rounded-xl border border-border bg-background/60 p-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-primary/15 font-display text-xs font-bold text-primary">
-                {i + 1}
-              </span>
-              <span className="text-xs leading-relaxed text-muted-foreground">{step}</span>
-            </li>
-          ))}
-        </ol>
+        <Button
+          role="tab"
+          aria-selected={tab === "tasks"}
+          variant="ghost"
+          className={tab === "tasks" ? "selected" : ""}
+          onClick={() => setTab("tasks")}
+        >
+          <ListChecks /> Tasks
+        </Button>
+      </div>
+      <section role="tabpanel" data-enter>
+        {tab === "tasks" ? (
+          <TaskSection coinPrice={prices.coin} />
+        ) : (
+          <>
+            <div className="referral-offer mt-7">
+              <h2>${REFERRAL_USD}</h2>
+              <h3>For every qualified friend</h3>
+              <p>Earn rewards in LUMI. Grow together.</p>
+            </div>
+            <div className="flex gap-3">
+              <Button
+                disabled={!link}
+                className="primary-action flex-1"
+                onClick={() => {
+                  if (!link) return;
+                  haptic("medium");
+                  openTelegramLink(
+                    `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Join me on LUMI.")}`,
+                  );
+                }}
+              >
+                <Send /> Invite friends
+              </Button>
+              <Button
+                variant="secondary"
+                size="icon"
+                title="Copy invite link"
+                aria-label="Copy invite link"
+                disabled={!link}
+                className="size-13 rounded-2xl"
+                onClick={copy}
+              >
+                {copied ? <Check /> : <Copy />}
+              </Button>
+            </div>
+            <div className="referral-stats">
+              <div>
+                <strong>{referrals.data?.qualified ?? 0}</strong>
+                <small>Qualified</small>
+              </div>
+              <div>
+                <strong>{referrals.data?.pending ?? 0}</strong>
+                <small>Pending</small>
+              </div>
+              <div>
+                <strong className="text-gold">
+                  {(referrals.data?.earnedCoins ?? 0).toFixed(1)}
+                </strong>
+                <small>LUMI earned</small>
+              </div>
+            </div>
+            <h2 className="section-label">YOUR FRIENDS</h2>
+            {referrals.data?.friends.length ? (
+              <div className="feature-rows">
+                {referrals.data.friends.map((friend, i) => (
+                  <div key={i}>
+                    <span className="row-icon">
+                      <Users />
+                    </span>
+                    <span>
+                      <strong>{friend.name || "Telegram friend"}</strong>
+                      <small>{friend.qualified ? "Qualified" : "Pending verification"}</small>
+                    </span>
+                    {friend.qualified && <Check className="ml-auto size-4 text-success" />}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="empty-ranking">
+                <Users className="mx-auto mb-4 size-7 text-muted-foreground" />
+                <h3>A good start is a friend</h3>
+                <p>Your invited friends will appear here.</p>
+              </div>
+            )}
+            {!referrals.inTelegram && (
+              <Button
+                variant="secondary"
+                className="w-full rounded-2xl"
+                onClick={() => openTelegramLink(BOT_URL)}
+              >
+                <Send /> Open in Telegram <ChevronRight />
+              </Button>
+            )}
+            {referrals.error && (
+              <div role="alert" className="mt-4 text-sm text-destructive">
+                Unable to load referrals.
+                <Button variant="ghost" onClick={() => void referrals.refetch()}>
+                  Retry
+                </Button>
+              </div>
+            )}
+          </>
+        )}
       </section>
     </AppScreen>
-  );
-}
-
-function ChevronRightIcon() { return <Share className="h-4 w-4" />; }
-
-function Stat({
-  icon,
-  value,
-  label,
-  highlight = false,
-}: {
-  icon: ReactNode;
-  value: number;
-  label: string;
-  highlight?: boolean;
-}) {
-  return (
-    <div className="stone-surface flex flex-col items-center px-2 py-3.5 text-center">
-      <span
-        className={
-          highlight
-            ? "flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-primary"
-            : "flex h-8 w-8 items-center justify-center rounded-lg bg-secondary text-muted-foreground"
-        }
-      >
-        {icon}
-      </span>
-      <span className="mt-2 font-display text-xl font-bold tabular-nums">{value}</span>
-      <span className="mt-0.5 text-[10px] font-semibold tracking-wider text-muted-foreground">{label}</span>
-    </div>
   );
 }

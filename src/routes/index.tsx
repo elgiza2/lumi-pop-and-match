@@ -1,28 +1,32 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Gift, Users, Zap } from "lucide-react";
+import { Gift, Users, Zap, Wallet, RotateCw, Ticket, Sparkles, ArrowRight } from "lucide-react";
 import { AppScreen } from "@/components/gram/AppScreen";
-import { GramIcon } from "@/components/gram/GramIcon";
-import penguinsHero from "@/assets/pengu/home-penguins.webp.asset.json";
 import { UserHeader } from "@/components/gram/UserHeader";
+import { GramIcon } from "@/components/gram/GramIcon";
 import { Button } from "@/components/ui/button";
+import { Countdown } from "@/components/experience/Countdown";
 import { useMining } from "@/hooks/use-mining";
-import { formatUsd, GRAM_SWAP_URL, pricesQuery, usePrices } from "@/lib/gram-price";
-import { COIN_SYMBOL, dailyMiningCap, nextSessionReward, REFERRAL_USD, SESSION_MS, sessionProgress, TASK_USD } from "@/lib/mining";
-import { rewardImages } from "@/lib/reward-images";
+import { formatUsd, pricesQuery, usePrices } from "@/lib/gram-price";
+import {
+  COIN_SYMBOL,
+  dailyMiningCap,
+  nextSessionReward,
+  SESSION_MS,
+  sessionProgress,
+} from "@/lib/mining";
+import { experienceHead } from "@/lib/experience";
+import spinArt from "@/assets/experience/spin.png.asset.json";
+import walletArt from "@/assets/experience/wallet.png.asset.json";
 import { haptic } from "@/lib/telegram";
-
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [
-    { title: "LUMI — Your mining overview" },
-    { name: "description", content: "Your LUMI mining overview. Mine LUMI, collect Pengu NFTs and manage your TON wallet." },
-    { property: "og:title", content: "LUMI — Your mining overview" },
-    { property: "og:description", content: "Mine LUMI, collect rewards and manage your wallet at live market prices." },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  head: () =>
+    experienceHead(
+      "Mining",
+      "Your LUMI mining balance, daily spin, withdrawal pass and listing countdown.",
+    ),
   loader: ({ context }) => context.queryClient.ensureQueryData(pricesQuery),
   component: HomePage,
 });
-
 function HomePage() {
   const prices = usePrices(Route.useLoaderData());
   const { state, now, start, claim } = useMining();
@@ -31,76 +35,143 @@ function HomePage() {
   const done = mining && progress >= 1;
   const reward = nextSessionReward(state, now);
   const liveCoins = state.coins + (mining ? reward * progress : 0);
-  const usd = prices.coin != null ? liveCoins * prices.coin : null;
-  const minedToday = now > 0 && state.minedDay === new Date(now).toISOString().slice(0, 10) ? state.minedToday : state.minedToday;
-  const remainingMs = mining ? Math.max(0, SESSION_MS - (now - (state.sessionStartedAt ?? now))) : 0;
-  const dailyCap = dailyMiningCap(state);
-  const ringRatio = Math.min(1, Math.max(0, mining ? progress : minedToday / dailyCap));
-  const onMainButton = () => { haptic("medium"); if (done) claim(); else if (!mining) start(); };
-
-  return <AppScreen home>
-    <UserHeader balance={state.coins} />
-    <section className="mx-auto flex max-w-xl flex-col gap-4">
-      <div className="relative overflow-hidden rounded-[28px] border border-border" data-enter>
-        <img src={penguinsHero.url} alt="Lumi penguins holding a LUMI coin" width={1792} height={1008} className="aspect-[16/9] w-full object-cover" />
-        <div className="bg-card/70 px-5 py-4 text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">Total Balance</p>
-          <h1 className="mt-1 font-display text-4xl font-bold tracking-tight tabular-nums">
-            {liveCoins.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: mining ? 5 : 3 })}{" "}
-            <span className="text-symbol-gradient">{COIN_SYMBOL}</span>
-          </h1>
-          <p className="text-sm font-semibold text-success tabular-nums">≈ {usd != null ? formatUsd(usd) : "$—"}</p>
+  const cap = dailyMiningCap(state);
+  const left = Math.max(0, SESSION_MS - (now - (state.sessionStartedAt ?? now)));
+  const seconds = Math.ceil(left / 1000);
+  const time = `${Math.floor(seconds / 3600)}:${String(Math.floor((seconds % 3600) / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+  return (
+    <AppScreen home>
+      <UserHeader balance={state.coins} />
+      <section className="home-balance" data-enter>
+        <p>Your balance</p>
+        <div className="balance-number">
+          <GramIcon />
+          <h1>{liveCoins.toLocaleString("en-US", { maximumFractionDigits: 3 })}</h1>
         </div>
+        <p className="balance-currency">
+          {COIN_SYMBOL} <span className="mx-2">·</span>{" "}
+          {prices.coin != null ? formatUsd(liveCoins * prices.coin) : "$—"}
+        </p>
+      </section>
+      <div className="home-actions" data-enter>
+        {(
+          [
+            { to: "/spin", label: "Spin", Icon: RotateCw },
+            { to: "/pass", label: "Pass", Icon: Ticket },
+            { to: "/characters", label: "Characters", Icon: Sparkles },
+            { to: "/wallet", label: "Wallet", Icon: Wallet },
+          ] as const
+        ).map((x) => (
+          <Button asChild variant="ghost" className="home-action" key={x.to}>
+            <Link to={x.to}>
+              <span>
+                <x.Icon className="size-5" />
+              </span>
+              {x.label}
+            </Link>
+          </Button>
+        ))}
       </div>
-
-      <div className="stone-surface p-4" data-enter>
-        <div className="flex items-center justify-between text-xs font-semibold">
-          <span className="inline-flex items-center gap-2">
-            <span className={`h-2 w-2 rounded-full ${mining ? "bg-primary animate-live" : "bg-muted-foreground"}`} />
-            {done ? "Session complete" : mining ? `Mining · ${formatRemaining(remainingMs)}` : "Ready to mine"}
+      <section className="mining-area" data-enter>
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-2 text-sm font-semibold">
+            <span
+              className={`size-1.5 rounded-full ${mining ? "bg-success animate-live" : "bg-primary"}`}
+            />
+            {done ? "Ready to collect" : mining ? "Mining in progress" : "Your mining"}
           </span>
-          <a href={GRAM_SWAP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-success">
-            1 {COIN_SYMBOL} = {prices.coin != null ? formatUsd(prices.coin) : "$—"} <ArrowUpRight className="h-3 w-3" />
-          </a>
+          <span className="text-xs text-muted-foreground">2-hour session</span>
         </div>
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-secondary">
-          <div className="h-full rounded-full bg-peach-gradient transition-all duration-700" style={{ width: `${ringRatio * 100}%` }} />
+        <div className="mining-stats">
+          <div>
+            <strong>{reward}</strong>
+            <small>LUMI / session</small>
+          </div>
+          <div>
+            <strong>
+              {state.minedToday}
+              <span className="text-xs font-normal text-muted-foreground"> / {cap}</span>
+            </strong>
+            <small>Mined today</small>
+          </div>
+          <div>
+            <strong className="text-primary">
+              {mining ? `${Math.floor(progress * 100)}%` : "Ready"}
+            </strong>
+            <small>Status</small>
+          </div>
         </div>
-        <div className="mt-3 grid grid-cols-3 text-center">
-          <div><p className="font-display text-base font-bold tabular-nums">{reward}</p><p className="text-[11px] text-muted-foreground">{COIN_SYMBOL} / 2h</p></div>
-          <div><p className="font-display text-base font-bold tabular-nums">{minedToday}<span className="text-xs font-normal text-muted-foreground">/{dailyCap}</span></p><p className="text-[11px] text-muted-foreground">Today</p></div>
-          <div><p className="font-display text-base font-bold tabular-nums text-primary">{state.serverPurchases.length}</p><p className="text-[11px] text-muted-foreground">NFTs</p></div>
+        <div className="stone-progress mb-4">
+          <div style={{ width: `${mining ? progress * 100 : 0}%` }} />
         </div>
         <Button
-          onClick={onMainButton}
-          disabled={mining && !done}
-          className="mt-4 h-13 w-full rounded-2xl bg-peach-gradient font-display text-base font-bold text-primary-foreground shadow-peach transition active:scale-[0.98]"
+          className="primary-action w-full"
+          disabled={(mining && !done) || (!mining && reward <= 0)}
+          onClick={() => {
+            haptic("medium");
+            if (done) claim();
+            else start();
+          }}
         >
-          {done ? <Gift className="h-5 w-5" /> : <Zap className="h-5 w-5" />}
-          {done ? `Claim ${reward} ${COIN_SYMBOL}` : mining ? `Mining · ${formatRemaining(remainingMs)}` : reward > 0 ? "Start mining" : "Daily limit reached"}
+          {done ? <Gift /> : <Zap />}
+          {done
+            ? `Collect ${reward} LUMI`
+            : mining
+              ? `Mining · ${time}`
+              : reward > 0
+                ? "Start mining"
+                : "Daily limit reached"}
         </Button>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3" data-enter>
-        <Link to="/wallet" className="stone-surface flex items-center gap-3 p-3.5">
-          <GramIcon className="h-10 w-10" />
-          <span className="min-w-0">
-            <span className="block text-[11px] text-muted-foreground">Withdrawable</span>
-            <span className="block truncate font-display text-base font-bold tabular-nums">{state.gram.toFixed(3)} GRAM</span>
-          </span>
+      </section>
+      <section className="home-card-grid" aria-label="Explore" data-enter>
+        <Link to="/spin" className="image-action-card">
+          <img src={spinArt.url} alt="Blue glass reward coin" />
+          <div className="image-card-top">
+            <small>DAILY REWARDS</small>
+            <h2>Lucky spin</h2>
+          </div>
+          <div className="image-card-bottom">
+            <span>
+              Open <ArrowRight className="size-3" />
+            </span>
+            <RotateCw className="size-4 text-primary" />
+          </div>
         </Link>
-        <Link to="/refer" className="stone-surface flex items-center gap-3 p-3.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent"><Users className="h-5 w-5" /></span>
-          <span className="min-w-0">
-            <span className="block text-[11px] text-muted-foreground">Invite bonus</span>
-            <span className="block truncate font-display text-base font-bold text-accent">+${REFERRAL_USD} / friend</span>
-          </span>
+        <Link to="/wallet" className="image-action-card">
+          <img src={walletArt.url} alt="Blue glass wallet" />
+          <div className="image-card-top">
+            <small>YOUR ASSETS</small>
+            <h2>Wallet</h2>
+          </div>
+          <div className="image-card-bottom">
+            <span>
+              Open <ArrowRight className="size-3" />
+            </span>
+            <Wallet className="size-4 text-primary" />
+          </div>
         </Link>
+      </section>
+      <div className="mt-5">
+        <Countdown />
       </div>
-    </section>
-  </AppScreen>;
-}
-function formatRemaining(ms: number) {
-  const total = Math.ceil(ms / 1000);
-  return `${Math.floor(total / 3600)}:${String(Math.floor((total % 3600) / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+      <Button asChild variant="ghost" className="mt-4 w-full justify-between px-0 text-sm">
+        <Link to="/ranks">
+          <span className="inline-flex items-center gap-2">
+            <Users className="size-4 text-gold" /> 30,000 GRAM community contest
+          </span>
+          <ArrowRight className="size-4" />
+        </Link>
+      </Button>
+      <Button
+        asChild
+        variant="ghost"
+        className="w-full justify-between px-0 text-sm text-muted-foreground"
+      >
+        <Link to="/games">
+          <span>Mini games</span>
+          <ArrowRight className="size-4" />
+        </Link>
+      </Button>
+    </AppScreen>
+  );
 }
