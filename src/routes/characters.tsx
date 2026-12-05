@@ -1,7 +1,7 @@
 import {createFileRoute} from '@tanstack/react-router';
 import {useEffect,useRef,useState} from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
-import {ArrowLeft,ArrowRight,Check,SwatchBook,Rocket,BadgeCheck} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Check,Rocket,Pickaxe,RotateCw} from 'lucide-react';
 import {useServerFn} from '@tanstack/react-start';
 import {toast} from 'sonner';
 import {AppScreen} from '@/components/gram/AppScreen';
@@ -29,7 +29,11 @@ function CharacterCollection(){
    <div className="character-hero-avatar">{Math.abs(i-index)<=1&&<Companion type={item.id} size={250} paused={i!==index}/>}</div><h1>{item.name}</h1>
   </article>)}</div></div>
   <div className="character-offer" key={current.id}>
-   <div className="character-benefits"><span><i><SwatchBook/></i><strong>Unique theme</strong></span><span><i><BadgeCheck/></i><strong>Personal avatar</strong></span><span><i><Rocket/></i><strong>Boosts coming soon</strong></span></div>
+   <div className="character-upgrades">
+    <div><strong>+{offer.upgrades.mining}%</strong><span><Pickaxe/>Mining</span></div>
+    <div><strong>+{offer.upgrades.spins}</strong><span><RotateCw/>Daily spins</span></div>
+    <div><strong>+{offer.upgrades.rewards}%</strong><span><Rocket/>Rewards</span></div>
+   </div>
    <Button className="character-buy" disabled={payment.busy} onClick={()=>{if(pending){void confirm();return}if(owned){if(payment.account.initData)void save({data:{initData:payment.account.initData,character:current.id}}).then(()=>toast.success('Character equipped')).catch(e=>toast.error(e.message));return}void purchase()}}>
     <span>{pending?'Confirm payment':owned?(offer.free?'Free · Equip':'Equip character'):'Unlock character'}</span><span>{owned?<Check/>:<><GramIcon className="size-5"/>{offer.price.toLocaleString('en-US')}</>}</span>
    </Button>

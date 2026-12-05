@@ -5,7 +5,7 @@
 
 import { AI_COMMUNITY_URL, APP_LINK, CEYO_SITE, COMMUNITY_URL, MINI_APP_URL, inviteLink } from "./bot";
 import { referralId } from "./referrals";
-import welcomeAsset from "@/assets/nft/penguin-welcome.jpg.asset.json";
+import welcomeAsset from "@/assets/ceyo/start.jpg.asset.json";
 import { serverImages } from "./server-images";
 import { COIN_SYMBOL } from "./mining";
 

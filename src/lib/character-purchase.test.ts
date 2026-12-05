@@ -3,8 +3,8 @@ import { characterPurchase } from "./character-purchase";
 import { characters } from "./experience";
 
 describe("character purchase presentation", () => {
-  it("makes only the first character free", () => {
-    expect(characterPurchase("clover").free).toBe(true);
+  it("makes only the Ghost free", () => {
+    expect(characterPurchase("ghost").free).toBe(true);
     for (const item of characters.slice(1)) {
       expect(characterPurchase(item.id).free).toBe(false);
     }

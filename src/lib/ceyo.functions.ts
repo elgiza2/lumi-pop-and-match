@@ -1,3 +1,4 @@
+import {FREE_CHARACTER} from './character-purchase';
 import {createServerFn} from '@tanstack/react-start';
 import {z} from 'zod';
 const identity=z.object({initData:z.string().min(1).max(16384)});
@@ -13,9 +14,9 @@ export const readCeyoAccount=createServerFn({method:'POST'}).inputValidator(iden
  db.from('ceyo_pass_completions').select('requirement_id').eq('player_id',user.id)]);
  if([owned,referrals,used,pending,passes,completions].some(x=>x.error))throw new Error('Unable to load account');
  const consumed=new Set((used.data??[]).map(x=>x.referral_id));
- return {owned:['clover',...(owned.data??[]).map(x=>x.character_id)],spins:(referrals.data??[]).filter(x=>!consumed.has(x.id)).length,pending:pending.data??[],pass:Boolean(passes.data),completed:(completions.data??[]).map(x=>x.requirement_id)};
+ return {owned:[FREE_CHARACTER,...(owned.data??[]).map(x=>x.character_id)],spins:(referrals.data??[]).filter(x=>!consumed.has(x.id)).length,pending:pending.data??[],pass:Boolean(passes.data),completed:(completions.data??[]).map(x=>x.requirement_id)};
 });
-export const createCeyoOrder=createServerFn({method:'POST'}).inputValidator(identity.extend({kind:z.enum(['character','campaign','spin','pass']),item:z.string().max(80),url:z.string().url().max(2048).optional()})).handler(async({data})=>{
+export const createCeyoOrder=createServerFn({method:'POST'}).inputValidator(identity.extend({kind:z.enum(['character','campaign','spin','pass']),item:z.string().max(80),url:z.string().url().max(2048).optional(),name:z.string().max(60).optional()})).handler(async({data})=>{
  const {createOrder}=await import('./ceyo.server');return createOrder(data);
 });
 export const confirmCeyoOrder=createServerFn({method:'POST'}).inputValidator(identity.extend({orderId:z.string().uuid()})).handler(async({data})=>{
@@ -31,7 +32,7 @@ export const saveCeyoCharacter=createServerFn({method:'POST'}).inputValidator(id
  const {telegramIdentity}=await import('./lumi-identity.server');const user=await telegramIdentity(data.initData);const {characters}=await import('./experience');
  if(!characters.some(x=>x.id===data.character))throw new Error('Unknown character');
  const {supabaseAdmin:db}=await import('@/integrations/supabase/client.server');
- if(data.character!=='clover'){const {data:owned}=await db.from('ceyo_character_ownership').select('character_id').eq('player_id',user.id).eq('character_id',data.character).maybeSingle();if(!owned)throw new Error('Purchase this character first.');}
+ if(data.character!==FREE_CHARACTER){const {data:owned}=await db.from('ceyo_character_ownership').select('character_id').eq('player_id',user.id).eq('character_id',data.character).maybeSingle();if(!owned)throw new Error('Purchase this character first.');}
  const {error}=await db.from('lumi_players').update({character_id:data.character}).eq('id',user.id);if(error)throw new Error('Could not select character');return {ok:true};
 });
 

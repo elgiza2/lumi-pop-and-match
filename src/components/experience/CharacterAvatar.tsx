@@ -27,7 +27,7 @@ export default function CharacterAvatar({
       type={type}
       size={size}
       paused={paused || reduced}
-      shading="smooth"
+      shading="fabric"
       {...(color ? { color } : {})}
       interactive={false}
       speed={0.55}

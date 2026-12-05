@@ -5,7 +5,16 @@ export const LISTING_AT = CAMPAIGN_STARTED_AT + CAMPAIGN_DAYS * 86400000;
 export const CONTEST_POOL = 30000;
 export const USER_PRIZE_POOL = 15000;
 export const CHANNEL_PRIZE_POOL = 15000;
+/** TON prize for places 1–3 in each ranking (users and channels). */
+export const TOP_PRIZES = [5000, 3000, 2000] as const;
 export const characters = [
+  {
+    id: "ghost",
+    name: "Ghost",
+    subtitle: "Quietly extraordinary.",
+    theme: "ghost",
+    rarity: "Original",
+  },
   {
     id: "clover",
     name: "Clover",
@@ -33,13 +42,6 @@ export const characters = [
     subtitle: "A world of your own.",
     theme: "nova",
     rarity: "Legendary",
-  },
-  {
-    id: "ghost",
-    name: "Ghost",
-    subtitle: "Quietly extraordinary.",
-    theme: "ghost",
-    rarity: "Rare",
   },
   { id: "cloud", name: "Nimbus", subtitle: "Light as air.", theme: "nimbus", rarity: "Epic" },
   { id: "cat", name: "Mochi", subtitle: "Always curious.", theme: "mochi", rarity: "Epic" },

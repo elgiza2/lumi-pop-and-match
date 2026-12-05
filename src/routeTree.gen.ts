@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as R101RouteImport } from './routes/101'
 import { Route as CharactersRouteImport } from './routes/characters'
 import { Route as GamesRouteImport } from './routes/games'
+import { Route as InviteRouteImport } from './routes/invite'
 import { Route as PassRouteImport } from './routes/pass'
 import { Route as RanksRouteImport } from './routes/ranks'
 import { Route as ReferRouteImport } from './routes/refer'
@@ -44,6 +45,11 @@ const CharactersRoute = CharactersRouteImport.update({
 const GamesRoute = GamesRouteImport.update({
   id: '/games',
   path: '/games',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InviteRoute = InviteRouteImport.update({
+  id: '/invite',
+  path: '/invite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PassRoute = PassRouteImport.update({
@@ -115,6 +121,7 @@ export interface FileRoutesByFullPath {
   '/101': typeof R101Route
   '/characters': typeof CharactersRoute
   '/games': typeof GamesRoute
+  '/invite': typeof InviteRoute
   '/pass': typeof PassRoute
   '/ranks': typeof RanksRoute
   '/refer': typeof ReferRoute
@@ -133,6 +140,7 @@ export interface FileRoutesByTo {
   '/101': typeof R101Route
   '/characters': typeof CharactersRoute
   '/games': typeof GamesRoute
+  '/invite': typeof InviteRoute
   '/pass': typeof PassRoute
   '/ranks': typeof RanksRoute
   '/refer': typeof ReferRoute
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/101': typeof R101Route
   '/characters': typeof CharactersRoute
   '/games': typeof GamesRoute
+  '/invite': typeof InviteRoute
   '/pass': typeof PassRoute
   '/ranks': typeof RanksRoute
   '/refer': typeof ReferRoute
@@ -172,6 +181,7 @@ export interface FileRouteTypes {
     | '/101'
     | '/characters'
     | '/games'
+    | '/invite'
     | '/pass'
     | '/ranks'
     | '/refer'
@@ -190,6 +200,7 @@ export interface FileRouteTypes {
     | '/101'
     | '/characters'
     | '/games'
+    | '/invite'
     | '/pass'
     | '/ranks'
     | '/refer'
@@ -208,6 +219,7 @@ export interface FileRouteTypes {
     | '/101'
     | '/characters'
     | '/games'
+    | '/invite'
     | '/pass'
     | '/ranks'
     | '/refer'
@@ -227,6 +239,7 @@ export interface RootRouteChildren {
   R101Route: typeof R101Route
   CharactersRoute: typeof CharactersRoute
   GamesRoute: typeof GamesRoute
+  InviteRoute: typeof InviteRoute
   PassRoute: typeof PassRoute
   RanksRoute: typeof RanksRoute
   ReferRoute: typeof ReferRoute
@@ -269,6 +282,13 @@ declare module '@tanstack/react-router' {
       path: '/games'
       fullPath: '/games'
       preLoaderRoute: typeof GamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invite': {
+      id: '/invite'
+      path: '/invite'
+      fullPath: '/invite'
+      preLoaderRoute: typeof InviteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pass': {
@@ -363,6 +383,7 @@ const rootRouteChildren: RootRouteChildren = {
   R101Route: R101Route,
   CharactersRoute: CharactersRoute,
   GamesRoute: GamesRoute,
+  InviteRoute: InviteRoute,
   PassRoute: PassRoute,
   RanksRoute: RanksRoute,
   ReferRoute: ReferRoute,

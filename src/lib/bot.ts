@@ -16,3 +16,6 @@ export const inviteLink = (userId: number | null) =>
 
 export const AI_COMMUNITY_URL = "https://t.me/ceyoen";
 export const CEYO_SITE = "https://ceyo.si";
+
+/** Planned app domain; switch MINI_APP_URL to it once it is connected to this project. */
+export const APP_DOMAIN = "https://mining.ceyo.app";

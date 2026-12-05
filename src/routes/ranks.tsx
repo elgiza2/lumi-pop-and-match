@@ -19,12 +19,10 @@ import { Drawer, DrawerContent, DrawerTitle, DrawerDescription } from "@/compone
 import {
   channelUsername,
   CONTEST_POOL,
-  USER_PRIZE_POOL,
-  CHANNEL_PRIZE_POOL,
+  TOP_PRIZES,
   experienceHead,
 } from "@/lib/experience";
 import { BOT_USERNAME } from "@/lib/bot";
-import trophyArt from "@/assets/grain/trophy.webp.asset.json";
 import { GramIcon } from "@/components/gram/GramIcon";
 import { Companion } from "@/components/experience/Companion";
 export const Route = createFileRoute("/ranks")({
@@ -57,19 +55,11 @@ function RanksPage() {
     <AppScreen>
 
       <section className="contest-band" data-enter>
-        <img className="contest-art" src={trophyArt.url} alt="Aura community trophy" />
         <div className="mt-4 flex items-baseline gap-2">
           <h2>{CONTEST_POOL.toLocaleString("en-US")}</h2>
           <span className="prize-currency"><GramIcon className="size-6" />GRAM</span>
         </div>
-        <div className="contest-split">
-          <span>
-            <Users className="size-4" /> {USER_PRIZE_POOL.toLocaleString()} users
-          </span>
-          <span>
-            <Megaphone className="size-4" /> {CHANNEL_PRIZE_POOL.toLocaleString()} channels
-          </span>
-        </div>
+
       </section>
       <div className="segmented-control mt-6 ranking-tabs" role="tablist" aria-label="Rankings" data-tab={tab}>
         <span className="ranking-tab-indicator" aria-hidden="true" />
@@ -99,14 +89,17 @@ function RanksPage() {
               <span className="podium second">
                 <Companion type="drop" size={70} paused />
                 <small>02</small>
+                <b className="podium-prize"><GramIcon className="size-3.5" />{TOP_PRIZES[1]?.toLocaleString("en-US")}</b>
               </span>
               <span className="podium first">
                 <Companion type="star" size={100} paused />
                 <small>01</small>
+                <b className="podium-prize"><GramIcon className="size-3.5" />{TOP_PRIZES[0]?.toLocaleString("en-US")}</b>
               </span>
               <span className="podium third">
                 <Companion type="flower" size={70} paused />
                 <small>03</small>
+                <b className="podium-prize"><GramIcon className="size-3.5" />{TOP_PRIZES[2]?.toLocaleString("en-US")}</b>
               </span>
             </div>
             <div className="empty-ranking">

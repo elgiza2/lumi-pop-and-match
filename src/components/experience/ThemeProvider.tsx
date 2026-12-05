@@ -10,21 +10,21 @@ import {
 } from "react";
 import { ClientOnly } from "@tanstack/react-router";
 import { characters, type CharacterId } from "@/lib/experience";
-const Heatwave = lazy(() => import("@/components/effects/Heatwave.jsx"));
+const GradientASCII = lazy(() => import("@/components/effects/GradientASCII.jsx"));
 const ThemeContext = createContext<{
   ready: boolean;
   character: CharacterId;
   select: (id: CharacterId) => void;
 }>({
   ready: false,
-  character: "clover",
+  character: "ghost",
   select: () => {},
 });
 export const useCharacter = () => useContext(ThemeContext);
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const select = useCallback((id: CharacterId) => setCharacter(id), []);
-  const [character, setCharacter] = useState<CharacterId>("clover");
+  const [character, setCharacter] = useState<CharacterId>("ghost");
   const [colors, setColors] = useState<string[]>([]);
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
@@ -54,14 +54,28 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         <ClientOnly fallback={null}>
           <Suspense fallback={null}>
             {colors.length > 0 && (
-              <Heatwave
-                colors={colors}
-                speed={reduced ? 0 : 0.55}
+              <GradientASCII
+                colors={["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]}
+                shape="horizon"
+                characters=" =+xX0S8#@"
+                cellSize={18}
+                density={0.8}
+                glyphOpacity={0.85}
+                glow={0.2}
+                depthOfField={0}
+                flicker={0.2}
+                softness={0.5}
+                scale={1}
+                flow={0.5}
+                speed={reduced ? 0 : 1}
+                gradientOpacity={0.9}
                 grain={0.08}
-                heat={0.55}
-                opacity={1}
-                intro={false}
-                mouseInteraction={false}
+                variation={0}
+                mouseInteraction
+                scrambleRadius={0.1}
+                clickEffect="wave"
+                intro
+                lightMode={false}
               />
             )}
           </Suspense>
