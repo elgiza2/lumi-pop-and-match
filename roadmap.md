@@ -66,3 +66,12 @@
 - Withdraw sheet: one step at a time; 150 minimum LUMI only, shown last
 - Home redesign + new penguin images (home, refer, tasks); games = two image cards; new withdraw currency picker
 - Instant navigation: cache data locally, preload images, keep background/glass
+
+## My Age reference redesign
+- [ ] Build dark iOS-style shell and five-tab navigation
+- [ ] Mining home, image cards, spin, wallet and fixed 25-day countdown
+- [ ] Users/channels rankings, 30,000 GRAM contest split 15,000 each, verified channel addition and two daily posts
+- [ ] Ad-earned withdrawal pass
+- [ ] Combined referrals and tasks screen
+- [ ] Bot-avatar character carousel and app-wide Heatwave themes with server-owned boosts
+- [ ] Add tests, verify mobile/desktop flows and commit
