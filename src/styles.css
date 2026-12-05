@@ -2469,3 +2469,5 @@ html[data-character="titan"] { --primary: oklch(.77 .13 345); --primary-end: okl
 .pending-payment { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; font-size: 12px; }
 @media(max-height:680px) { .character-hero-avatar { height: 230px; } .character-hero-avatar canvas { width: 235px !important; height: 235px !important; } .character-page-track { min-height: 285px; } .character-offer { padding: 14px; } }
 @media(prefers-reduced-motion:reduce) { .ranking-tab-indicator { transition: none; } }
+.spin-reel { padding-left: calc(50% - 54px); }
+.spin-selection { width: 112px; }

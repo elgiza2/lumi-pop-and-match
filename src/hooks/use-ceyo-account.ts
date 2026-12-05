@@ -13,7 +13,7 @@ export function useCeyoPayment(){
  const account=useCeyoAccount();const [wallet]=useTonConnectUI();const create=useServerFn(createCeyoOrder);const confirm=useServerFn(confirmCeyoOrder);const client=useQueryClient();const [busy,setBusy]=useState(false);
  async function refresh(){await Promise.all([client.invalidateQueries({queryKey:['ceyo-account']}),client.invalidateQueries({queryKey:['lumi-mining']})]);}
  async function check(orderId:string){setBusy(true);try{const result=await confirm({data:{initData:account.initData,orderId}});await refresh();return result;}finally{setBusy(false);}}
- async function pay(kind:'character'|'campaign'|'spin',item:string,url?:string){
+ async function pay(kind:'character'|'campaign'|'spin'|'pass',item:string,url?:string){
   if(!account.initData)throw new Error('Open CEYO in Telegram to pay.');
   if(!wallet.wallet){await wallet.openModal();return null;}
   if(wallet.wallet.account.chain!=='-239')throw new Error('Connect a TON mainnet wallet.');

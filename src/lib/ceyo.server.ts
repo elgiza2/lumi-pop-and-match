@@ -7,10 +7,11 @@ import {characters} from './experience';
 import {spinModes,spinReward,secureRoll,type SpinMode} from './ceyo-economy';
 import {TASK_CAMPAIGN_FEE_GRAM} from './task-campaign';
 import {validOrderTransaction,type ChainTransaction} from './ceyo-chain';
-export async function createOrder(data:{initData:string;kind:'character'|'campaign'|'spin';item:string;url?:string}){
+export async function createOrder(data:{initData:string;kind:'character'|'campaign'|'spin'|'pass';item:string;url?:string|undefined}){
  const user=await telegramIdentity(data.initData);let amount=0;
  if(data.kind==='character') {const character=characters.find(x=>x.id===data.item);if(!character)throw new Error('Unknown character');amount=characterPurchase(character.id).price;const {data:owned}=await db.from('ceyo_character_ownership').select('character_id').eq('player_id',user.id).eq('character_id',data.item).maybeSingle();if(owned)throw new Error('Character already owned');}
  if(data.kind==='campaign'){if(!data.url?.startsWith('https://'))throw new Error('Use an HTTPS link');amount=TASK_CAMPAIGN_FEE_GRAM;}
+ if(data.kind==='pass'){const {data:req}=await db.from('ceyo_pass_requirements').select('amount,kind,published').eq('id',data.item).single();if(!req?.published||req.kind!=='payment')throw new Error('Requirement unavailable');amount=Number(req.amount);}
  if(data.kind==='spin')amount=spinModes.find(x=>x.id===data.item)?.price??0;
  if(amount<=0)throw new Error('This item does not require payment');
  const {data:order,error}=await db.from('ceyo_orders').insert({player_id:user.id,kind:data.kind,item:data.item,amount_nano:Number(toNano(amount)),details:data.kind==='campaign'?{url:data.url??''}:{}}).select('id,amount_nano,expires_at').single();

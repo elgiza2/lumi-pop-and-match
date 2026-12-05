@@ -3,7 +3,7 @@
  * Kept as pure data so the wording can be tested without a Telegram call.
  */
 
-import { APP_LINK, COMMUNITY_URL, MINI_APP_URL, inviteLink } from "./bot";
+import { AI_COMMUNITY_URL, APP_LINK, CEYO_SITE, COMMUNITY_URL, MINI_APP_URL, inviteLink } from "./bot";
 import { referralId } from "./referrals";
 import welcomeAsset from "@/assets/nft/penguin-welcome.jpg.asset.json";
 import { serverImages } from "./server-images";
@@ -85,7 +85,7 @@ export const postForDay = (date: Date) => {
   if (!post) throw new Error("Daily post is missing.");
   return {
     photo: new URL(post.image, MINI_APP_URL).href,
-    caption: `<b>${post.title}</b>\n\n${post.body}\n\n<b>Lumi · LUMI</b>`,
+    caption: `<b>${post.title}</b>\n\n${post.body}\n\n<b>CEYO</b>`,
     keyboard: [[{ text: "Open the app", url: APP_LINK }]] as BotKeyboard,
   };
 };
@@ -98,11 +98,13 @@ export const buildStartMessage = (
 ): StartMessage => {
   const name = firstName.trim() ? `, ${escapeHtml(firstName.trim())}` : "";
   const post = postForDay(date);
-  const lines = [`<b>Welcome to Lumi${name}!</b>`, "", post.caption];
+  const lines = [`<b>Welcome to CEYO${name}!</b>`, "", post.caption];
   if (referrerId != null) lines.push("", "You joined through a friend's invite.");
   const keyboard: BotKeyboard = [
     [{ text: "Open the app", style: "success", url: APP_LINK }],
     [{ text: "Join the community", style: "primary", url: COMMUNITY_URL }],
+    [{ text: "CEYO AI", url: AI_COMMUNITY_URL }],
+    [{ text: "Visit ceyo.si", url: CEYO_SITE }],
     [
       {
         text: "Invite friends",
@@ -121,12 +123,12 @@ export const buildStartMessage = (
 
 /** Shown when someone writes anything other than /start. */
 export const buildHintMessage = (): { text: string; keyboard: BotKeyboard } => ({
-  text: `Send <b>/start</b> to open Lumi, or tap the button below.`,
+  text: `Send <b>/start</b> to open CEYO, or tap the button below.`,
   keyboard: [[{ text: "Open the app", style: "success", url: APP_LINK }]],
 });
 
 export const firstPost = () => ({
   photo: new URL(welcomeAsset.url, MINI_APP_URL).href,
-  caption: `<b>Lumi is here.</b>\n\nA new home for Pengu.\n\n<b>Mine LUMI</b>\nStart a fresh mining session.\n\n<b>Play &amp; collect</b>\nLumi Flight, 2048 and nine Pengu NFTs.\n\n<b>Welcome to the community.</b>`,
-  keyboard: [[{ text: "Open Lumi", url: APP_LINK }]] as BotKeyboard,
+  caption: `<b>CEYO is here.</b>\n\nA new home for Pengu.\n\n<b>Mine LUMI</b>\nStart a fresh mining session.\n\n<b>Play &amp; collect</b>\nLumi Flight, 2048 and nine Pengu NFTs.\n\n<b>Welcome to the community.</b>`,
+  keyboard: [[{ text: "Open CEYO", url: APP_LINK }]] as BotKeyboard,
 });

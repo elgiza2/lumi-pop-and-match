@@ -17,7 +17,7 @@ describe("start message", () => {
 
   it("opens the specified bot Mini App link", () => {
     expect(buildStartMessage("Omar", null).keyboard[0]?.[0]).toMatchObject({
-      url: "https://t.me/Limiappbot?startapp",
+      url: "https://t.me/Ceyominibot?startapp",
     });
   });
 

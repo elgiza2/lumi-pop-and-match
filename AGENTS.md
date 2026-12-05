@@ -52,3 +52,6 @@ use the editor.
 - Keep the root navigation mounted and collapse it only on the character screen; shared task artwork and actions must remain consistent on both task destinations.
 
 - Campaign submission drafts stay separate from admin-published tasks; browser drafts cannot charge fees, publish campaigns, issue Passes or credit referral spins, so deferred integrations never create financial entitlements.
+
+- Paid GRAM entitlements use native TON transfers with server-created memo invoices, network verification and atomic settlement; wallet approval alone never grants items.
+- Spin prizes are selected server-side; referral spins are consumed once per verified referral, and the browser only animates committed results.

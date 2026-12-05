@@ -116,7 +116,7 @@ function WalletPage() {
         <p className="mt-2 inline-flex items-center gap-2 font-mono text-sm text-muted-foreground">
           {address ? shortAddress(address) : "No wallet connected"}
           <span
-            className={`rounded-md px-1.5 py-0.5 font-sans text-[10px] font-bold ${address ? "bg-success/15 text-success" : "bg-secondary text-muted-foreground"}`}
+            className={`rounded-md px-1.5 py-0.5 font-sans text-[10px] font-bold ${address ? "bg-primary/15 text-primary" : "bg-secondary text-muted-foreground"}`}
           >
             {address ? "TON" : "OFF"}
           </span>

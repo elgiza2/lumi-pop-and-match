@@ -1,146 +1,24 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import {
-  RotateCw,
-  Sparkles,
-  LockKeyhole,
-  ArrowUpRight,
-  Play,
-  ChevronRight,
-  Gift,
-  Clock,
-} from "lucide-react";
-import { AppScreen } from "@/components/gram/AppScreen";
-import { PageHeader } from "@/components/experience/PageHeader";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { experienceHead } from "@/lib/experience";
-import { rewardImages } from "@/lib/reward-images";
-import spinArt from "@/assets/aura/slot.webp.asset.json";
-export const Route = createFileRoute("/spin")({
-  head: () =>
-    experienceHead("Spin", "CEYO spin and referral rewards."),
-  component: SpinPage,
-});
-const prizes = [
-  rewardImages.coin,
-  rewardImages.gift,
-  rewardImages.pass,
-  rewardImages.wallet,
-  rewardImages.rig,
-  rewardImages.plane,
-];
-const labels = ["CEYO", "Mystery gift", "The Pass", "Wallet", "Mining rig", "Flight"];
-function SpinPage() {
-  const [open, setOpen] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState(false);
-  const reel = useRef<HTMLDivElement>(null);
-  const windowRef = useRef<HTMLDivElement>(null);
-  const animation = useRef<Animation | null>(null);
-  useEffect(() => () => animation.current?.cancel(), []);
-  const close = (value: boolean) => {
-    if (!value) {
-      animation.current?.cancel();
-      setBusy(false);
-      setResult(false);
-    }
-    setOpen(value);
-  };
-  const preview = () => {
-    if (busy || !reel.current || !windowRef.current) return;
-    animation.current?.cancel();
-    setBusy(true);
-    setResult(false);
-    const target = windowRef.current.clientWidth / 2 - (18 * 116 + 54);
-    animation.current = reel.current.animate(
-      [{ transform: "translateX(0)" }, { transform: `translateX(${target}px)` }],
-      {
-        duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 100 : 3800,
-        easing: "cubic-bezier(.12,.7,.12,1)",
-        fill: "forwards",
-      },
-    );
-    animation.current.onfinish = () => {
-      setBusy(false);
-      setResult(true);
-    };
-  };
-  return (
-    <AppScreen>
-      <PageHeader title="Spin" back />
-      <section className="aura-spin" data-enter><img src={spinArt.url} alt="Opal chrome slot machine" /></section>
-      <div className="spin-credit"><strong>0 spins</strong><span>1 referral = 1 spin</span></div>
-
-      <div className="spin-options">
-        <Button variant="ghost" className="spin-option" onClick={() => close(true)}>
-          <span className="row-icon">
-            <RotateCw />
-          </span>
-          <span>
-            <strong>Daily spin</strong>
-            <small>
-              <Clock className="size-3" /> Preview · rewards not active
-            </small>
-          </span>
-          <span className="spin-open">
-            Spin <ChevronRight className="size-4" />
-          </span>
-        </Button>
-        <div className="spin-option">
-          <span className="row-icon rose">
-            <Sparkles />
-          </span>
-          <span>
-            <strong>Mystery spin</strong>
-            <small>Task unlocks coming soon</small>
-          </span>
-          <LockKeyhole className="ml-auto size-4 text-muted-foreground" />
-        </div>
-        <div className="spin-option">
-          <span className="row-icon gold">
-            <Play />
-          </span>
-          <span>
-            <strong>Epic spin</strong>
-            <small>Ad rewards coming soon</small>
-          </span>
-          <LockKeyhole className="ml-auto size-4 text-muted-foreground" />
-        </div>
-      </div>
-      <Button asChild variant="ghost" className="mt-5 w-full text-primary">
-        <Link to="/pass">
-          Your withdrawal pass <ArrowUpRight />
-        </Link>
-      </Button>
-      <Dialog open={open} onOpenChange={close}>
-        <DialogContent className="spin-dialog">
-          <DialogTitle>Daily spin</DialogTitle>
-          <DialogDescription>Preview only · no balance changes</DialogDescription>
-          <div className="spin-window" ref={windowRef}>
-            <div className="spin-pointer" />
-            <div className="spin-reel" ref={reel}>
-              {Array.from({ length: 24 }, (_, i) => (
-                <div className="spin-prize" key={i}>
-                  <img src={prizes[i % prizes.length]?.url} alt="" />
-                  <strong>{labels[i % labels.length]}</strong>
-                </div>
-              ))}
-            </div>
-            <div className="spin-selection" />
-          </div>
-          {result && (
-            <div role="status" className="spin-result">
-              <Sparkles className="size-5 text-gold" />
-              Preview complete · CEYO
-            </div>
-          )}
-          <Button onClick={preview} disabled={busy} className="primary-action w-full">
-            <RotateCw className={busy ? "animate-spin" : ""} />
-            {busy ? "Spinning…" : result ? "Spin again" : "Preview spin"}
-          </Button>
-        </DialogContent>
-      </Dialog>
-    </AppScreen>
-  );
-}
+import {createFileRoute} from '@tanstack/react-router';
+import {useRef,useState} from 'react';
+import {useServerFn} from '@tanstack/react-start';
+import {Gift,RotateCw,Sparkles} from 'lucide-react';
+import {toast} from 'sonner';
+import {AppScreen} from '@/components/gram/AppScreen';
+import {Button} from '@/components/ui/button';
+import {GramIcon} from '@/components/gram/GramIcon';
+import {experienceHead} from '@/lib/experience';
+import {spinModes,spinOdds,type SpinMode} from '@/lib/ceyo-economy';
+import {useCeyoPayment} from '@/hooks/use-ceyo-account';
+import {claimReferralSpin} from '@/lib/ceyo.functions';
+import spinArt from '@/assets/grain/slot.webp.asset.json';
+export const Route=createFileRoute('/spin')({head:()=>experienceHead('Spin','Referral and GRAM spins with published CEYO odds.'),component:SpinPage});
+function SpinPage(){const payment=useCeyoPayment();const referralSpin=useServerFn(claimReferralSpin);const [mode,setMode]=useState<SpinMode>('referral');const [pending,setPending]=useState<string|null>(null);const [result,setResult]=useState<number|null>(null);const reel=useRef<HTMLDivElement>(null);const selected=spinModes.find(x=>x.id===mode)??spinModes[0];const spins=payment.account.data?.spins??0;
+ const reveal=(reward:number)=>{setResult(null);const target=selected.rewards.findIndex(x=>x===reward);const element=reel.current;if(!element){setResult(reward);return}const animation=element.animate([{transform:'translateX(0)'},{transform:`translateX(${-((15+Math.max(0,target))*116)}px)`}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?1:2600,easing:'cubic-bezier(.12,.75,.15,1)',fill:'forwards'});animation.onfinish=()=>setResult(reward)};
+ const spin=async()=>{try{if(mode==='referral'){if(!payment.account.initData)throw new Error('Open CEYO in Telegram to spin.');const r=await referralSpin({data:{initData:payment.account.initData}});reveal(Number(r.reward));await payment.account.refetch();return}if(pending){const r=await payment.check(pending);if(r.status==='confirmed'){setPending(null);reveal(Number(r.reward))}else toast.info('Awaiting network confirmation');return}const id=await payment.pay('spin',mode);if(id){setPending(id);toast.info('Payment sent. Confirm when processed.')}}catch(e){toast.error(e instanceof Error?e.message:'Spin unavailable')}};
+ return <AppScreen><section className="aura-spin" data-enter><img src={spinArt.url} alt="Grainy pink and blue slot machine"/></section>
+ <div className="spin-mode-grid" role="group" aria-label="Spin modes">{spinModes.map(item=><Button key={item.id} variant="ghost" aria-pressed={mode===item.id} onClick={()=>{setMode(item.id);setResult(null);setPending(null)}}>{item.id==='referral'?<Gift/>:item.id==='epic'?<Sparkles/>:<RotateCw/>}<span>{item.name.replace(' spin','')}</span><span className="spin-mode-price">{item.price?<><GramIcon className="size-3"/>{item.price}</>:`${spins} free`}</span></Button>)}</div>
+ <div className="spin-window"><div className="spin-pointer"/><div className="spin-reel" ref={reel}>{Array.from({length:25},(_,i)=>{const reward=selected.rewards[i%selected.rewards.length]??0;return <div className="spin-prize" key={i}><strong>{reward}</strong><small>CEYO</small></div>})}</div><div className="spin-selection"/></div>
+ <div className="spin-probabilities">{selected.rewards.map((reward,i)=><span key={reward}><strong>{reward}</strong><small>{spinOdds[i]}%</small></span>)}</div>
+ {result!=null&&<div role="status" className="spin-result"><Sparkles className="size-5"/>+{result} CEYO</div>}
+ <Button disabled={payment.busy||(mode==='referral'&&spins<1)} onClick={spin} className="primary-action w-full">{payment.busy?'Processing…':mode==='referral'?(spins?'Use referral spin':'Invite a friend to unlock'):pending?'Confirm payment':<><GramIcon className="size-5"/>Spin for {selected.price} GRAM</>}</Button>
+ <p className="spin-note">Every verified referral grants one free spin. Paid rewards are credited only after network confirmation.</p></AppScreen>}
