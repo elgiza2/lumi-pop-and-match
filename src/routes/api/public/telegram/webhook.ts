@@ -38,7 +38,8 @@ async function sendWelcome(
   referrerId: number | null,
   userId: number | null,
 ) {
-  const message = buildStartMessage(firstName, referrerId, userId);
+  const { startEmojiIds } = await import("@/lib/bot-emoji.server");
+  const message = buildStartMessage(firstName, referrerId, userId, new Date(), await startEmojiIds());
   const { sendTelegramPhoto } = await import("@/lib/telegram-photo.server");
   await sendTelegramPhoto(token, chatId, message.photo, message.text, message.keyboard);
 }
@@ -102,6 +103,13 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
             text: "Daily posts stopped. Send /start to subscribe again.",
           });
           return Response.json({ ok: true });
+        }
+        if (/^\/101(?:@\w+)?(?:\s|$)/i.test(text) && message?.from?.id === chatId) {
+          const { telegramCall } = await import('@/lib/lumi-bot.server');
+          const { COMMUNITY_CHAT, MINI_APP_URL } = await import('@/lib/bot');
+          const member = await telegramCall('getChatMember',{chat_id:COMMUNITY_CHAT,user_id:chatId}) as {status:string};
+          await callTelegram(token,'sendMessage',{chat_id:chatId,text:member.status==='creator'?'<b>CEYO administration</b>':'Admin access is required.',parse_mode:'HTML',...(member.status==='creator'?{reply_markup:{inline_keyboard:[[{text:'Open admin panel',web_app:{url:MINI_APP_URL+'/101'}}]]}}:{})});
+          return Response.json({ok:true});
         }
         const firstName = message?.from?.first_name ?? "";
 

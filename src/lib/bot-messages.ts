@@ -5,7 +5,7 @@
 
 import { AI_COMMUNITY_URL, APP_LINK, CEYO_SITE, COMMUNITY_URL, MINI_APP_URL, inviteLink } from "./bot";
 import { referralId } from "./referrals";
-import welcomeAsset from "@/assets/ceyo/start.jpg.asset.json";
+import welcomeAsset from "@/assets/ceyo/start-clean.jpg.asset.json";
 import { serverImages } from "./server-images";
 import { COIN_SYMBOL } from "./mining";
 
@@ -95,13 +95,14 @@ export const buildStartMessage = (
   referrerId: number | null,
   userId: number | null = null,
   date = new Date(),
+  emojis: readonly string[] = [],
 ): StartMessage => {
   const name = firstName.trim() ? `, ${escapeHtml(firstName.trim())}` : "";
-  const post = postForDay(date);
-  const lines = [`<b>Welcome to CEYO${name}!</b>`, "", post.caption];
+  const icon = (i:number,fallback:string) => emojis[i] ? `<tg-emoji emoji-id="${emojis[i]}">${fallback}</tg-emoji>` : '';
+  const lines = [`${icon(0,'👻')} <b>Welcome to CEYO${name}!</b>`, '', `${icon(1,'💎')} <b>Mine CEYO. Build your collection.</b>`, `${icon(2,'✨')} <b>Unlock companions and daily spins.</b>`, `${icon(3,'🎟')} <b>Reserve your whitelist Pass.</b>`];
   if (referrerId != null) lines.push("", "You joined through a friend's invite.");
   const keyboard: BotKeyboard = [
-    [{ text: "Open the app", style: "success", url: APP_LINK }],
+    [{ text: "Open the app", style: "primary", url: APP_LINK }],
     [{ text: "Join the community", style: "primary", url: COMMUNITY_URL }],
     [{ text: "CEYO AI", url: AI_COMMUNITY_URL }],
     [{ text: "Visit ceyo.si", url: CEYO_SITE }],
@@ -124,7 +125,7 @@ export const buildStartMessage = (
 /** Shown when someone writes anything other than /start. */
 export const buildHintMessage = (): { text: string; keyboard: BotKeyboard } => ({
   text: `Send <b>/start</b> to open CEYO, or tap the button below.`,
-  keyboard: [[{ text: "Open the app", style: "success", url: APP_LINK }]],
+  keyboard: [[{ text: "Open the app", style: "primary", url: APP_LINK }]],
 });
 
 export const firstPost = () => ({

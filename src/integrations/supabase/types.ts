@@ -107,6 +107,37 @@ export type Database = {
           },
         ]
       }
+      ceyo_character_catalog: {
+        Row: {
+          capacity: number | null
+          character_id: string
+          created_at: string
+          daily_spins: number
+          mining_percent: number
+          rewards_percent: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          capacity?: number | null
+          character_id: string
+          created_at?: string
+          daily_spins: number
+          mining_percent: number
+          rewards_percent: number
+          updated_at?: string
+        }
+        Update: {
+          capacity?: number | null
+          character_id?: string
+          created_at?: string
+          daily_spins?: number
+          mining_percent?: number
+          rewards_percent?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       ceyo_character_ownership: {
         Row: {
           character_id: string
@@ -8351,6 +8382,10 @@ export type Database = {
     }
     Functions: {
       add_balance: { Args: { _amount: number; _uid: number }; Returns: number }
+      ceyo_character_spin: {
+        Args: { p_player: number; p_reward: number }
+        Returns: Json
+      }
       ceyo_claim_pass: { Args: { p_player: number }; Returns: boolean }
       ceyo_referral_spin: {
         Args: { p_player: number; p_reward: number }

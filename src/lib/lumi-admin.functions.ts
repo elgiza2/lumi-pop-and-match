@@ -12,6 +12,7 @@ const taskSchema = z.object({
     .max(2048)
     .refine((url) => url.startsWith("https://"), "Use an HTTPS link."),
   kind: z.enum(["channel", "group", "app"]),
+  image_url: z.string().url().max(2048).nullable().optional(),
 });
 export const adminOverview = createServerFn({ method: "POST" })
   .inputValidator(identity)
@@ -20,7 +21,7 @@ export const adminOverview = createServerFn({ method: "POST" })
     const { requireLumiAdmin } = await import("./lumi-admin.server");
     await requireLumiAdmin(data.initData);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const [players, tasks, games, payments, posts, pendingAccounts, ads] = await Promise.all([
+    const [players, tasks, games, payments, posts, pendingAccounts, ads, orders, passes] = await Promise.all([
       supabaseAdmin.from("lumi_players").select("id", { count: "exact", head: true }),
       supabaseAdmin.from("lumi_tasks").select("*").order("created_at").limit(200),
       supabaseAdmin
@@ -37,21 +38,25 @@ export const adminOverview = createServerFn({ method: "POST" })
         .eq("status", "sent"),
       supabaseAdmin.from("lumi_players").select("id,first_name,created_at").is("verified_at",null).order("created_at").limit(100),
       supabaseAdmin.from("lumi_ad_views").select("id",{count:"exact",head:true}).not("completed_at","is",null),
+      supabaseAdmin.from("ceyo_orders").select("id,player_id,kind,item,amount_nano,status,created_at,transaction_hash").order("created_at",{ascending:false}).limit(100),
+      supabaseAdmin.from("ceyo_passes").select("player_id",{count:"exact",head:true}),
     ]);
-    if ([players, tasks, games, payments, posts, pendingAccounts, ads].some((result) => result.error))
+    if ([players, tasks, games, payments, posts, pendingAccounts, ads, orders, passes].some((result) => result.error))
       throw new Error("Could not load admin statistics.");
     return {
       tasks: tasks.data ?? [],
+      orders: orders.data ?? [],
       pendingAccounts:pendingAccounts.data ?? [],
       adsConfigured:Boolean(process.env["MONETAG_POSTBACK_SECRET"]),
       stats: {
         players: players.count ?? 0,
         games: games.count ?? 0,
-        pendingPayments: payments.count ?? 0,
+        pendingPayments: (payments.count ?? 0)+(orders.data??[]).filter(x=>x.status==="pending").length,
+        passes: passes.count ?? 0,
         posts: posts.count ?? 0,
         ads:ads.count ?? 0,
       },
-      botLabel: process.env["TELEGRAM_BOT_LABEL"] ?? "luma",
+      botLabel: process.env["TELEGRAM_BOT_LABEL"] ?? "CEYO",
       botConfigured: Boolean(process.env["TELEGRAM_BOT_TOKEN"]),
     };
   });

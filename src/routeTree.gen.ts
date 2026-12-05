@@ -17,6 +17,7 @@ import { Route as InviteRouteImport } from './routes/invite'
 import { Route as PassRouteImport } from './routes/pass'
 import { Route as RanksRouteImport } from './routes/ranks'
 import { Route as ReferRouteImport } from './routes/refer'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as ServersRouteImport } from './routes/servers'
 import { Route as SpinRouteImport } from './routes/spin'
 import { Route as TasksRouteImport } from './routes/tasks'
@@ -65,6 +66,11 @@ const RanksRoute = RanksRouteImport.update({
 const ReferRoute = ReferRouteImport.update({
   id: '/refer',
   path: '/refer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServersRoute = ServersRouteImport.update({
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/pass': typeof PassRoute
   '/ranks': typeof RanksRoute
   '/refer': typeof ReferRoute
+  '/roadmap': typeof RoadmapRoute
   '/servers': typeof ServersRoute
   '/spin': typeof SpinRoute
   '/tasks': typeof TasksRoute
@@ -144,6 +151,7 @@ export interface FileRoutesByTo {
   '/pass': typeof PassRoute
   '/ranks': typeof RanksRoute
   '/refer': typeof ReferRoute
+  '/roadmap': typeof RoadmapRoute
   '/servers': typeof ServersRoute
   '/spin': typeof SpinRoute
   '/tasks': typeof TasksRoute
@@ -164,6 +172,7 @@ export interface FileRoutesById {
   '/pass': typeof PassRoute
   '/ranks': typeof RanksRoute
   '/refer': typeof ReferRoute
+  '/roadmap': typeof RoadmapRoute
   '/servers': typeof ServersRoute
   '/spin': typeof SpinRoute
   '/tasks': typeof TasksRoute
@@ -185,6 +194,7 @@ export interface FileRouteTypes {
     | '/pass'
     | '/ranks'
     | '/refer'
+    | '/roadmap'
     | '/servers'
     | '/spin'
     | '/tasks'
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
     | '/pass'
     | '/ranks'
     | '/refer'
+    | '/roadmap'
     | '/servers'
     | '/spin'
     | '/tasks'
@@ -223,6 +234,7 @@ export interface FileRouteTypes {
     | '/pass'
     | '/ranks'
     | '/refer'
+    | '/roadmap'
     | '/servers'
     | '/spin'
     | '/tasks'
@@ -243,6 +255,7 @@ export interface RootRouteChildren {
   PassRoute: typeof PassRoute
   RanksRoute: typeof RanksRoute
   ReferRoute: typeof ReferRoute
+  RoadmapRoute: typeof RoadmapRoute
   ServersRoute: typeof ServersRoute
   SpinRoute: typeof SpinRoute
   TasksRoute: typeof TasksRoute
@@ -310,6 +323,13 @@ declare module '@tanstack/react-router' {
       path: '/refer'
       fullPath: '/refer'
       preLoaderRoute: typeof ReferRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/servers': {
@@ -387,6 +407,7 @@ const rootRouteChildren: RootRouteChildren = {
   PassRoute: PassRoute,
   RanksRoute: RanksRoute,
   ReferRoute: ReferRoute,
+  RoadmapRoute: RoadmapRoute,
   ServersRoute: ServersRoute,
   SpinRoute: SpinRoute,
   TasksRoute: TasksRoute,

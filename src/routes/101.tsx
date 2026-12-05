@@ -88,7 +88,7 @@ function AdminPage() {
       {!signedIn && !initData && (
         <section className="space-y-4 py-8">
           <p className="text-muted-foreground">
-            Open from Telegram as the @lumaeio owner, or sign in with an authorized admin account.
+            Open from Telegram as the @ceyomini owner, or sign in with an authorized admin account.
           </p>
           <Button
             variant="outline"
@@ -149,6 +149,7 @@ function AdminPage() {
             {[
               { label: "Players", value: query.data.stats.players },
               { label: "Tasks", value: tasks.length },
+              { label: "Reserved Passes", value: query.data.stats.passes },
               { label: "Games played", value: query.data.stats.games },
               { label: "Pending payments", value: query.data.stats.pendingPayments },
               { label: "Posts delivered", value: query.data.stats.posts },
@@ -189,6 +190,7 @@ function AdminPage() {
             <ul className="divide-y divide-border">{query.data.pendingAccounts.map(player=><li key={player.id} className="flex items-center justify-between gap-3 py-3"><div className="min-w-0"><p className="truncate text-sm font-semibold">{player.first_name}</p><p className="text-xs text-muted-foreground">{player.id}</p></div><Button variant="outline" disabled={busy} onClick={async()=>{if(!window.confirm(`Confirm account verification for ${player.first_name}?`))return;setBusy(true);try{await verifyAccount({data:{initData,playerId:player.id}});await refresh();toast.success("Account verified.");}catch(error){toast.error(error instanceof Error?error.message:"Could not verify account.");}finally{setBusy(false);}}}><ShieldCheck/>Verify</Button></li>)}</ul>
             <p className="mt-4 text-sm text-muted-foreground">Ad confirmation · {query.data.adsConfigured?"configured":"Monetag postback setup required"}</p>
           </section>
+          <section className="admin-payments mb-6"><h2 className="text-xl font-bold">Payment notifications</h2>{query.data.orders.length===0?<p className="py-4 text-muted-foreground">No payments yet</p>:query.data.orders.map(order=><div key={order.id} className="pending-payment"><div><strong>{order.kind} · {(order.amount_nano/1e9).toLocaleString()} TON</strong><p className="text-xs text-muted-foreground">{order.player_id} · {new Date(order.created_at).toLocaleString()}</p></div><span className={order.status==='confirmed'?'text-primary':'text-muted-foreground'}>{order.status}</span></div>)}</section>
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-xl font-bold">Tasks</h2>
             <Button
@@ -239,6 +241,7 @@ function AdminPage() {
                   />
                 </label>
               ))}
+              <label className="block text-sm">Task image URL<input type="url" value={draft.image_url??''} onChange={e=>setDraft({...draft,image_url:e.target.value||null})} className="mt-1 h-11 w-full rounded-lg bg-secondary px-3"/></label>
               <label className="block text-sm">
                 Type
                 <select

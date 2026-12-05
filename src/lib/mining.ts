@@ -84,6 +84,8 @@ export interface MiningState {
   gamesEarnedToday: number;
   gamesDay: string;
   serverPurchases: ServerPurchase[]; // Local wallet submissions, NOT chain-verified payout entitlements.
+  characterMultiplier?: number;
+  sessionCharacterMultiplier?: number;
 }
 
 export const initialMiningState = (now = Date.now()): MiningState => ({
@@ -119,12 +121,13 @@ export const coinsToGram = (coins: number, coinUsd: number | null, gramUsd: numb
 export const nextSessionReward = (state: MiningState, now = Date.now()) => {
   const today = state.minedDay === dayKey(now) ? state.minedToday : 0;
   const boost = serverSessionReward(state);
-  return Math.max(0, Math.min(FREE_SESSION_REWARD + boost, DAILY_FREE_CAP + boost * 12 - today));
+  const multiplier = state.sessionStartedAt != null ? (state.sessionCharacterMultiplier ?? 1) : (state.characterMultiplier ?? 1);
+  return Math.max(0, Math.min((FREE_SESSION_REWARD + boost) * multiplier, (DAILY_FREE_CAP + boost * 12) * multiplier - today));
 };
 
 export const serverSessionReward = (state: MiningState) =>
   state.serverPurchases.reduce((total, purchase) => total + (SERVERS.find((s) => s.id === purchase.serverId)?.sessionReward ?? 0), 0);
-export const dailyMiningCap = (state: MiningState) => DAILY_FREE_CAP + serverSessionReward(state) * 12;
+export const dailyMiningCap = (state: MiningState) => (DAILY_FREE_CAP + serverSessionReward(state) * 12) * (state.characterMultiplier ?? 1);
 export const recordServerPurchase = (state: MiningState, purchase: ServerPurchase): MiningState => {
   if (!SERVERS.some((s) => s.id === purchase.serverId) || !purchase.boc || state.serverPurchases.some((p) => p.serverId === purchase.serverId || p.boc === purchase.boc)) return state;
   return { ...state, serverPurchases: [...state.serverPurchases, purchase] };
@@ -137,7 +140,7 @@ export const sessionProgress = (state: MiningState, now = Date.now()) => {
 
 export const startSession = (state: MiningState, now = Date.now()): MiningState => {
   if (state.sessionStartedAt != null || nextSessionReward(state, now) <= 0) return state;
-  return { ...state, sessionStartedAt: now };
+  return { ...state, sessionStartedAt: now, sessionCharacterMultiplier: state.characterMultiplier ?? 1 };
 };
 
 export const claimSession = (state: MiningState, now = Date.now()): MiningState => {

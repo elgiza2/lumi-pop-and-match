@@ -7,9 +7,11 @@ import {characters} from './experience';
 import {spinModes,spinReward,secureRoll,type SpinMode} from './ceyo-economy';
 import {campaignTier} from './task-campaign';
 import {validOrderTransaction,type ChainTransaction} from './ceyo-chain';
+import {equippedCharacter} from './ceyo-benefits.server';
+import {boostedReward} from './ceyo-benefits';
 export async function createOrder(data:{initData:string;kind:'character'|'campaign'|'spin'|'pass';item:string;url?:string|undefined;name?:string|undefined}){
  const user=await telegramIdentity(data.initData);let amount=0;
- if(data.kind==='character') {const character=characters.find(x=>x.id===data.item);if(!character)throw new Error('Unknown character');amount=characterPurchase(character.id).price;const {data:owned}=await db.from('ceyo_character_ownership').select('character_id').eq('player_id',user.id).eq('character_id',data.item).maybeSingle();if(owned)throw new Error('Character already owned');}
+ if(data.kind==='character') {const character=characters.find(x=>x.id===data.item);if(!character)throw new Error('Unknown character');amount=characterPurchase(character.id).price;const {data:owned}=await db.from('ceyo_character_ownership').select('character_id').eq('player_id',user.id).eq('character_id',data.item).maybeSingle();if(owned)throw new Error('Character already owned');const [catalog,stock]=await Promise.all([db.from('ceyo_character_catalog').select('capacity').eq('character_id',data.item).single(),db.from('ceyo_character_ownership').select('character_id',{count:'exact',head:true}).eq('character_id',data.item)]);if(catalog.error||stock.error)throw new Error('Could not check availability');if(catalog.data.capacity!=null&&(stock.count??0)>=catalog.data.capacity)throw new Error('Character sold out');}
  if(data.kind==='campaign'){if(!data.url?.startsWith('https://'))throw new Error('Use an HTTPS link');const tier=campaignTier(Number(data.item));if(!tier)throw new Error('Choose an audience size');if(!data.name?.trim())throw new Error('Add a task name');amount=tier.price;}
  if(data.kind==='pass'){const {data:req}=await db.from('ceyo_pass_requirements').select('amount,kind,published').eq('id',data.item).single();if(!req?.published||req.kind!=='payment')throw new Error('Requirement unavailable');amount=Number(req.amount);}
  if(data.kind==='spin')amount=spinModes.find(x=>x.id===data.item)?.price??0;
@@ -26,7 +28,7 @@ export async function confirmOrder(data:{initData:string;orderId:string}){
  const body=await response.json() as {transactions?:ChainTransaction[]};
  const match=body.transactions?.find(tx=>validOrderTransaction(tx,order,PAYMENT_ADDRESS,Date.now()));
  if(!match)return {status:'pending',reward:0};
- const reward=order.kind==='spin'?spinReward(order.item as SpinMode,secureRoll()):0;
+ const reward=order.kind==='spin'?boostedReward(spinReward(order.item as SpinMode,secureRoll()),await equippedCharacter(user.id)):0;
  const {data:result,error:settle}=await db.rpc('ceyo_settle_order',{p_order:order.id,p_player:user.id,p_hash:match.hash,p_reward:reward});
  if(settle)throw new Error('Could not settle payment. Retry confirmation.');return result as {status:string;reward:number};
 }

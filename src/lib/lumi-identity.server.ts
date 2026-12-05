@@ -2,6 +2,8 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { verifyTelegramInitData } from "./telegram-auth.server";
 import { initialMiningState, type MiningState } from "./mining";
 import { referralId } from "./referrals";
+import { equippedCharacter } from './ceyo-benefits.server';
+import { miningMultiplier } from './ceyo-benefits';
 
 export async function telegramIdentity(initData: string) {
   const token = process.env["TELEGRAM_BOT_TOKEN"];
@@ -41,7 +43,7 @@ export async function readPlayer(id: number) {
     .single();
   if (error) throw new Error("Could not load your balance.");
   return {
-    state: { ...initialMiningState(), ...(data.state as unknown as Partial<MiningState>) },
+    state: { ...initialMiningState(), ...(data.state as unknown as Partial<MiningState>), characterMultiplier: miningMultiplier(await equippedCharacter(id)) },
     version: data.version,
   };
 }

@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildHintMessage, buildStartMessage, parseStartParam } from "./bot-messages";
 
-/** Pictographs, dingbats and variation selectors: none of these may reach the bot. */
-const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
 
 describe("start message", () => {
   it("greets the user by name and escapes markup", () => {
@@ -30,23 +28,7 @@ describe("start message", () => {
     expect(buildHintMessage().text).toContain("/start");
   });
 
-  it("carries no emoji in the start text, either keyboard, or the hint", () => {
-    const { text, keyboard, fallbackKeyboard } = buildStartMessage("Omar", 42);
-    expect(text).not.toMatch(EMOJI);
-    expect(text).not.toContain("tg-emoji");
-    for (const kb of [keyboard, fallbackKeyboard]) {
-      for (const row of kb) {
-        for (const button of row) {
-          expect(button.text).not.toMatch(EMOJI);
-          expect(button).not.toHaveProperty("icon_custom_emoji_id");
-        }
-      }
-    }
-    const hint = buildHintMessage();
-    expect(hint.text).not.toMatch(EMOJI);
-    for (const row of hint.keyboard)
-      for (const button of row) expect(button.text).not.toMatch(EMOJI);
-  });
+
 });
 
 describe("start payload", () => {
