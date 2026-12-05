@@ -55,6 +55,205 @@ export type Database = {
         }
         Relationships: []
       }
+      ceyo_campaigns: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          player_id: number
+          status: string
+          target_users: number
+          updated_at: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          player_id: number
+          status?: string
+          target_users?: number
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          player_id?: number
+          status?: string
+          target_users?: number
+          updated_at?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ceyo_campaigns_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "ceyo_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ceyo_campaigns_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_character_ownership: {
+        Row: {
+          character_id: string
+          created_at: string
+          order_id: string | null
+          player_id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          character_id: string
+          created_at?: string
+          order_id?: string | null
+          player_id: number
+          updated_at?: string
+        }
+        Update: {
+          character_id?: string
+          created_at?: string
+          order_id?: string | null
+          player_id?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ceyo_character_ownership_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "ceyo_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ceyo_character_ownership_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_orders: {
+        Row: {
+          amount_nano: number
+          created_at: string
+          details: NonNullable<Json>
+          expires_at: string
+          id: string
+          item: string
+          kind: string
+          player_id: number
+          reward: number
+          status: string
+          transaction_hash: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_nano: number
+          created_at?: string
+          details?: NonNullable<Json>
+          expires_at?: string
+          id?: string
+          item: string
+          kind: string
+          player_id: number
+          reward?: number
+          status?: string
+          transaction_hash?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount_nano?: number
+          created_at?: string
+          details?: NonNullable<Json>
+          expires_at?: string
+          id?: string
+          item?: string
+          kind?: string
+          player_id?: number
+          reward?: number
+          status?: string
+          transaction_hash?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ceyo_orders_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_spins: {
+        Row: {
+          created_at: string
+          id: string
+          mode: string
+          order_id: string | null
+          player_id: number
+          referral_id: number | null
+          reward: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          mode: string
+          order_id?: string | null
+          player_id: number
+          referral_id?: number | null
+          reward: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          mode?: string
+          order_id?: string | null
+          player_id?: number
+          referral_id?: number | null
+          reward?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ceyo_spins_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "ceyo_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ceyo_spins_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ceyo_spins_referral_id_fkey"
+            columns: ["referral_id"]
+            isOneToOne: true
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       clau_ad_views: {
         Row: {
           completed_at: string | null
@@ -3531,6 +3730,7 @@ export type Database = {
       }
       lumi_players: {
         Row: {
+          character_id: string
           created_at: string
           first_name: string
           id: number
@@ -3542,6 +3742,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          character_id?: string
           created_at?: string
           first_name?: string
           id: number
@@ -3552,6 +3753,7 @@ export type Database = {
           version?: number
         }
         Update: {
+          character_id?: string
           created_at?: string
           first_name?: string
           id?: number
@@ -3635,6 +3837,7 @@ export type Database = {
           created_at: string
           handle: string
           id: string
+          image_url: string | null
           kind: string
           title: string
           url: string
@@ -3644,6 +3847,7 @@ export type Database = {
           created_at?: string
           handle?: string
           id: string
+          image_url?: string | null
           kind: string
           title: string
           url: string
@@ -3652,6 +3856,7 @@ export type Database = {
           created_at?: string
           handle?: string
           id?: string
+          image_url?: string | null
           kind?: string
           title?: string
           url?: string
@@ -8042,6 +8247,19 @@ export type Database = {
     }
     Functions: {
       add_balance: { Args: { _amount: number; _uid: number }; Returns: number }
+      ceyo_referral_spin: {
+        Args: { p_player: number; p_reward: number }
+        Returns: Json
+      }
+      ceyo_settle_order: {
+        Args: {
+          p_hash: string
+          p_order: string
+          p_player: number
+          p_reward: number
+        }
+        Returns: Json
+      }
       clau_claim_gift: { Args: { _gift: string; _tg: number }; Returns: number }
       clau_claim_job: {
         Args: { _every_seconds: number; _key: string }
