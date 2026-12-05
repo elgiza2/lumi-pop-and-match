@@ -60,7 +60,7 @@ function CharacterCollection() {
           <div className="flex">
             {characters.map((item, i) => (
               <div className={`character-slide ${index === i ? "is-selected" : ""}`} key={item.id}>
-                <Companion type={item.id} size={300} paused={index !== i} />
+                <Companion type={item.id} size={250} paused={index !== i} />
               </div>
             ))}
           </div>
