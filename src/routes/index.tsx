@@ -7,9 +7,10 @@ import { Companion } from "@/components/experience/Companion";
 import { useCharacter } from "@/components/experience/ThemeProvider";
 import { useMining } from "@/hooks/use-mining";
 import { COIN_SYMBOL, nextSessionReward, sessionProgress, SESSION_MS } from "@/lib/mining";
+import { COMMUNITY_URL, AI_COMMUNITY_URL, CEYO_SITE } from "@/lib/bot";
 import { experienceHead } from "@/lib/experience";
-import spinArt from "@/assets/aura/slot.webp.asset.json";
-import walletArt from "@/assets/aura/wallet.webp.asset.json";
+import spinArt from "@/assets/grain/slot.webp.asset.json";
+import walletArt from "@/assets/grain/wallet.webp.asset.json";
 export const Route = createFileRoute("/")({
   head: () => experienceHead("Mining", "Your CEYO balance, personal companion and mining."),
   component: HomePage,
@@ -33,6 +34,7 @@ function HomePage() {
       {[{ to: "/spin", title: "Spin", art: spinArt }, { to: "/wallet", title: "Wallet", art: walletArt }].map(item => <Button asChild variant="ghost" className="aura-card" key={item.to}><Link to={item.to as "/spin" | "/wallet"}><img src={item.art.url} alt={item.title === "Spin" ? "Opal chrome slot machine" : "Frosted opal wallet"} /><span>{item.title}<ArrowRight /></span></Link></Button>)}
     </section>
     <Countdown />
+    <div className="community-links"><Button asChild variant="ghost"><a href={COMMUNITY_URL} target="_blank" rel="noreferrer">Mining community<ArrowRight /></a></Button><Button asChild variant="ghost"><a href={AI_COMMUNITY_URL} target="_blank" rel="noreferrer">CEYO AI<ArrowRight /></a></Button><Button asChild variant="ghost"><a href={CEYO_SITE} target="_blank" rel="noreferrer">ceyo.si<ArrowRight /></a></Button></div>
     <div className="home-utility-grid">
       {([{ to: "/pass", label: "Pass", Icon: Ticket }, { to: "/characters", label: "Characters", Icon: Sparkles }, { to: "/ranks", label: "Contest", Icon: Trophy }] as const).map(({to,label,Icon}) => <Button asChild variant="ghost" key={to}><Link to={to}><Icon />{label}</Link></Button>)}
     </div>

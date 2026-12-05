@@ -7,7 +7,7 @@ export const useTasks = () => {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("lumi_tasks")
-        .select("id,title,handle,url,kind")
+        .select("id,title,handle,url,kind,image_url")
         .order("created_at")
         .limit(200);
       if (error) throw new Error("Could not load tasks.");

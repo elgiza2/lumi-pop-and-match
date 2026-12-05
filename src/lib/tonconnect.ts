@@ -1,10 +1,10 @@
 /** Wallets fetch the manifest themselves, so it must be on a publicly reachable host. */
 export const PUBLISHED_APP_ORIGIN =
-  "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app";
+  "https://project--e0dc1c31-0657-4ef9-83f3-05519debe836.lovable.app";
 
 /** The manifest the wallet is handed when the current host cannot serve it. */
 export const TON_MANIFEST_URL =
-  "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7-dev.lovable.app/api/public/tonconnect-manifest.json";
+  "https://project--e0dc1c31-0657-4ef9-83f3-05519debe836-dev.lovable.app/api/public/tonconnect-manifest.json";
 
 /** Lovable preview hosts answer 401/403 to a wallet's own servers, and a phone cannot reach a dev machine. */
 const isPublicHost = (host: string) => {

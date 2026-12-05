@@ -4,10 +4,10 @@ import { PUBLISHED_APP_ORIGIN, TON_MANIFEST_URL, tonManifestUrl } from "./toncon
 describe("wallet manifest", () => {
   it("uses the public API manifest for preview wallet connections", () => {
     expect(TON_MANIFEST_URL).toBe(
-      "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7-dev.lovable.app/api/public/tonconnect-manifest.json",
+      "https://project--e0dc1c31-0657-4ef9-83f3-05519debe836-dev.lovable.app/api/public/tonconnect-manifest.json",
     );
     expect(PUBLISHED_APP_ORIGIN).toBe(
-      "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app",
+      "https://project--e0dc1c31-0657-4ef9-83f3-05519debe836.lovable.app",
     );
     expect(tonManifestUrl()).toBe(TON_MANIFEST_URL);
   });
@@ -18,12 +18,12 @@ describe("wallet manifest", () => {
       configurable: true,
       value: {
         ...original,
-        host: "project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app",
-        origin: "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app",
+        host: "project--e0dc1c31-0657-4ef9-83f3-05519debe836.lovable.app",
+        origin: "https://project--e0dc1c31-0657-4ef9-83f3-05519debe836.lovable.app",
       },
     });
     expect(tonManifestUrl()).toBe(
-      "https://project--d22f6294-2eb4-41fe-9c64-03edd06ec9c7.lovable.app/api/public/tonconnect-manifest.json",
+      "https://project--e0dc1c31-0657-4ef9-83f3-05519debe836.lovable.app/api/public/tonconnect-manifest.json",
     );
     Object.defineProperty(window, "location", { configurable: true, value: original });
   });

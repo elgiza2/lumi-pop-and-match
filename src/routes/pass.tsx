@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AppScreen } from "@/components/gram/AppScreen";
 import { Button } from "@/components/ui/button";
 import { experienceHead } from "@/lib/experience";
-import passArt from "@/assets/aura/pass.webp.asset.json";
+import passArt from "@/assets/grain/pass.webp.asset.json";
 export const Route = createFileRoute("/pass")({ head: () => experienceHead("Pass", "Your CEYO Pass and confirmed requirements."), component: PassPage });
 function PassPage() {
   return <AppScreen>

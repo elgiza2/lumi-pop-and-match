@@ -115,3 +115,5 @@
 - [ ] Connect admin-managed task/Pass artwork and requirements, leaderboard companions and verified referral spins
 - [ ] Verify mobile/desktop, tests and commit
 - [ ] Native TON payment verification labeled GRAM; user delegated spin pricing and reward probability design
+- [ ] Keep referral area compact and give tasks visual priority
+- [ ] Use only original bot-avatars characters, never generated replacement robots

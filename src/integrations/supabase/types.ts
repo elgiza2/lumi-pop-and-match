@@ -198,6 +198,107 @@ export type Database = {
           },
         ]
       }
+      ceyo_pass_completions: {
+        Row: {
+          created_at: string
+          player_id: number
+          requirement_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          player_id: number
+          requirement_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          player_id?: number
+          requirement_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ceyo_pass_completions_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ceyo_pass_completions_requirement_id_fkey"
+            columns: ["requirement_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_pass_requirements"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_pass_requirements: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          image_url: string | null
+          kind: string
+          published: boolean
+          title: string
+          updated_at: string
+          url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          kind: string
+          published?: boolean
+          title: string
+          updated_at?: string
+          url?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          kind?: string
+          published?: boolean
+          title?: string
+          updated_at?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      ceyo_passes: {
+        Row: {
+          created_at: string
+          player_id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          player_id: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          player_id?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ceyo_passes_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: true
+            referencedRelation: "lumi_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ceyo_spins: {
         Row: {
           created_at: string
@@ -8247,6 +8348,7 @@ export type Database = {
     }
     Functions: {
       add_balance: { Args: { _amount: number; _uid: number }; Returns: number }
+      ceyo_claim_pass: { Args: { p_player: number }; Returns: boolean }
       ceyo_referral_spin: {
         Args: { p_player: number; p_reward: number }
         Returns: Json

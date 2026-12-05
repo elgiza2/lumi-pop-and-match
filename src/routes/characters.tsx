@@ -1,185 +1,39 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import useEmblaCarousel from "embla-carousel-react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Palette,
-  Sparkles,
-  Zap,
-  Shield,
-  Heart,
-  Wind,
-  ShoppingBag,
-  Gift,
-  Ticket,
-  Users,
-  Gem,
-  Timer,
-  Rocket,
-  Trophy,
-} from "lucide-react";
-import { AppScreen } from "@/components/gram/AppScreen";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
-import { useCharacter } from "@/components/experience/ThemeProvider";
-import { characters, experienceHead } from "@/lib/experience";
-import { characterPurchase } from "@/lib/character-purchase";
-import { GramIcon } from "@/components/gram/GramIcon";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { Companion } from "@/components/experience/Companion";
-export const Route = createFileRoute("/characters")({
-  head: () =>
-    experienceHead("Characters", "Explore your CEYO companions and their signature worlds."),
-  component: CharactersPage,
-});
-const featureIcons = [Heart, Wind, Sparkles, Zap, Shield];
-const extraPerks = [Gift, Ticket, Users, Gem, Timer, Rocket, Trophy];
-function CharactersPage() {
-  const { ready } = useCharacter();
-  return (
-    <AppScreen>
-      {ready ? <CharacterCollection /> : <div className="character-fullscreen" />}
-    </AppScreen>
-  );
-}
-function CharacterCollection() {
-  const { character, select } = useCharacter();
-  const [emblaRef, embla] = useEmblaCarousel({
-    align: "center",
-    containScroll: false,
-    startIndex: characters.findIndex((x) => x.id === character),
-  });
-  const [index, setIndex] = useState(characters.findIndex((x) => x.id === character));
-  const [purchaseOpen, setPurchaseOpen] = useState(false);
-  const wheelAt = useRef(0);
-  const selector = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const target = selector.current?.children[index];
-    if (!(target instanceof HTMLElement)) return;
-    selector.current?.scrollTo({
-      left: target.offsetLeft - (selector.current.clientWidth - target.clientWidth) / 2,
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-    });
-  }, [index]);
-  useEffect(() => {
-    if (!embla) return;
-    const change = () => {
-      const i = embla.selectedScrollSnap();
-      setIndex(i);
-      const item = characters[i];
-      if (item) select(item.id);
-    };
-    embla.on("select", change);
-    return () => {
-      embla.off("select", change);
-    };
-  }, [embla, select]);
-  const current = characters[index] ?? characters[0];
-  const currentOffer = characterPurchase(current.id);
-  return (
-    <section
-      className="character-fullscreen"
-      aria-label="Character collection"
-      onWheel={(event) => {
-        if (Math.abs(event.deltaX) < 20 || Date.now() - wheelAt.current < 450) return;
-        wheelAt.current = Date.now();
-        if (event.deltaX > 0) embla?.scrollNext();
-        else embla?.scrollPrev();
-      }}
-    >
-      <div className="character-page-viewport" ref={emblaRef}>
-        <div className="character-page-track">
-          {characters.map((item, i) => {
-            const offer = characterPurchase(item.id);
-            const Feature = featureIcons[i] ?? Sparkles;
-            return (
-              <article
-                className={`character-page-slide ${i === index ? "is-selected" : ""}`}
-                key={item.id}
-                aria-hidden={i !== index}
-              >
-                <div className="character-hero-avatar">
-                  <Companion type={item.id} size={320} paused={i !== index} />
-                </div>
-                <h1>{item.name}</h1>
-                <TooltipProvider><div className="character-perks" aria-label={`${item.name} features`}>
-                  {[{ Icon: Palette, label: "Signature theme" }, { Icon: Zap, label: "Mining boost · coming soon" }, { Icon: Feature, label: "Special ability · coming soon" }, ...extraPerks.slice(i % 4, (i % 4) + 4).map(Icon => ({ Icon, label: "Bonus ability · coming soon" }))].map(({Icon, label}, perkIndex) => (
-                    <Tooltip key={perkIndex}><TooltipTrigger asChild><Button variant="ghost" size="icon" className="perk-symbol" aria-label={label}><Icon /></Button></TooltipTrigger><TooltipContent>{label}</TooltipContent></Tooltip>
-                  ))}
-                </div></TooltipProvider>
-                {offer.free ? (
-                  <Button variant="ghost" className="character-buy is-free" disabled>
-                    <Check /> Free
-                  </Button>
-                ) : (
-                  <Button
-                    className="character-buy"
-                    tabIndex={i === index ? 0 : -1}
-                    onClick={() => setPurchaseOpen(true)}
-                  >
-                    Buy <span><GramIcon className="size-5" /> {offer.price.toLocaleString("en-US")}</span>
-                  </Button>
-                )}
-              </article>
-            );
-          })}
-        </div>
-      </div>
-      <div className="character-switcher">
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Previous character"
-          disabled={index === 0}
-          onClick={() => embla?.scrollPrev()}
-        >
-          <ArrowLeft />
-        </Button>
-        <div className="character-selector" ref={selector}>
-          {characters.map((item, i) => (
-            <Button
-              key={item.id}
-              variant="ghost"
-              className="character-selector-item"
-              aria-label={`Select ${item.name}`}
-              aria-pressed={i === index}
-              onClick={() => embla?.scrollTo(i)}
-            >
-              <Companion type={item.id} size={38} paused />
-            </Button>
-          ))}
-        </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Next character"
-          disabled={index === characters.length - 1}
-          onClick={() => embla?.scrollNext()}
-        >
-          <ArrowRight />
-        </Button>
-      </div>
-      <Dialog open={purchaseOpen} onOpenChange={setPurchaseOpen}>
-        <DialogContent className="character-purchase-dialog">
-          <DialogHeader>
-            <DialogTitle>
-              {current.name} · {currentOffer.price.toLocaleString("en-US")} GRAM
-            </DialogTitle>
-            <DialogDescription>Purchases and abilities are coming soon.</DialogDescription>
-          </DialogHeader>
-          <Button disabled>
-            <GramIcon className="size-5" /> Buy with GRAM
-          </Button>
-        </DialogContent>
-      </Dialog>
-    </section>
-  );
+import {createFileRoute} from '@tanstack/react-router';
+import {useEffect,useRef,useState} from 'react';
+import useEmblaCarousel from 'embla-carousel-react';
+import {ArrowLeft,ArrowRight,Check,Palette,Zap,ShieldCheck,ShoppingBag} from 'lucide-react';
+import {useServerFn} from '@tanstack/react-start';
+import {toast} from 'sonner';
+import {AppScreen} from '@/components/gram/AppScreen';
+import {Button} from '@/components/ui/button';
+import {useCharacter} from '@/components/experience/ThemeProvider';
+import {characters,experienceHead} from '@/lib/experience';
+import {characterPurchase} from '@/lib/character-purchase';
+import {GramIcon} from '@/components/gram/GramIcon';
+import {Companion} from '@/components/experience/Companion';
+import {useCeyoPayment} from '@/hooks/use-ceyo-account';
+import {saveCeyoCharacter} from '@/lib/ceyo.functions';
+export const Route=createFileRoute('/characters')({head:()=>experienceHead('Characters','Choose your original CEYO companion and pay securely in GRAM.'),component:CharactersPage});
+function CharactersPage(){const {ready}=useCharacter();return <AppScreen>{ready?<CharacterCollection/>:<div className="character-fullscreen"/>}</AppScreen>}
+function CharacterCollection(){
+ const {character,select}=useCharacter();const payment=useCeyoPayment();const save=useServerFn(saveCeyoCharacter);
+ const [index,setIndex]=useState(Math.max(0,characters.findIndex(x=>x.id===character)));
+ const [emblaRef,embla]=useEmblaCarousel({align:'center',containScroll:false,startIndex:index});
+ const wheelAt=useRef(0);const [pending,setPending]=useState<string|null>(null);
+ useEffect(()=>{if(!embla)return;const change=()=>{const i=embla.selectedScrollSnap();setIndex(i);const item=characters[i];if(item)select(item.id)};embla.on('select',change);return()=>{embla.off('select',change)}},[embla,select]);
+ const current=characters[index]??characters[0];const offer=characterPurchase(current.id);const owned=payment.account.data?.owned.includes(current.id)??offer.free;
+ const purchase=async()=>{try{const id=await payment.pay('character',current.id);if(id){setPending(id);toast.info('Payment sent. Confirm after network processing.')}}catch(e){toast.error(e instanceof Error?e.message:'Payment failed')}};
+ const confirm=async()=>{if(!pending)return;try{const r=await payment.check(pending);if(r.status==='confirmed'){setPending(null);toast.success('Character unlocked')}else toast.info('Transfer is still awaiting confirmation')}catch(e){toast.error(e instanceof Error?e.message:'Confirmation failed')}};
+ return <section className="character-fullscreen" aria-label="Character collection" onWheel={e=>{if(Math.abs(e.deltaX)<20||Date.now()-wheelAt.current<450)return;wheelAt.current=Date.now();e.deltaX>0?embla?.scrollNext():embla?.scrollPrev()}}>
+  <div className="character-page-viewport" ref={emblaRef}><div className="character-page-track">{characters.map((item,i)=><article key={item.id} className={`character-page-slide ${i===index?'is-selected':''}`} aria-hidden={i!==index}>
+   <div className="character-hero-avatar">{Math.abs(i-index)<=1&&<Companion type={item.id} size={300} paused={i!==index}/>}</div><h1>{item.name}</h1>
+  </article>)}</div></div>
+  <div className="character-offer" key={current.id}>
+   <div className="character-benefits"><span><Palette/><strong>Unique theme</strong></span><span><ShieldCheck/><strong>Personal avatar</strong></span><span><Zap/><strong>Boosts coming soon</strong></span></div>
+   <Button className="character-buy" disabled={payment.busy} onClick={()=>{if(pending){void confirm();return}if(owned){if(payment.account.initData)void save({data:{initData:payment.account.initData,character:current.id}}).then(()=>toast.success('Character equipped')).catch(e=>toast.error(e.message));return}void purchase()}}>
+    <span>{pending?'Confirm payment':owned?(offer.free?'Free · Equip':'Equip character'):'Unlock character'}</span><span>{owned?<Check/>:<><GramIcon className="size-5"/>{offer.price.toLocaleString('en-US')}</>}</span>
+   </Button>
+  </div>
+  <div className="character-switcher"><Button variant="ghost" size="icon" aria-label="Previous character" disabled={index===0} onClick={()=>embla?.scrollPrev()}><ArrowLeft/></Button><div className="character-selector">{characters.map((item,i)=><Button key={item.id} variant="ghost" className="character-selector-item" aria-label={`Select ${item.name}`} aria-pressed={i===index} onClick={()=>embla?.scrollTo(i)}>{item.name}</Button>)}</div><Button variant="ghost" size="icon" aria-label="Next character" disabled={index===characters.length-1} onClick={()=>embla?.scrollNext()}><ArrowRight/></Button></div>
+ </section>
 }

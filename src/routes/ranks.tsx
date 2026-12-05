@@ -24,6 +24,8 @@ import {
   experienceHead,
 } from "@/lib/experience";
 import { BOT_USERNAME } from "@/lib/bot";
+import trophyArt from "@/assets/grain/trophy.webp.asset.json";
+import { GramIcon } from "@/components/gram/GramIcon";
 import { Companion } from "@/components/experience/Companion";
 export const Route = createFileRoute("/ranks")({
   head: () =>
@@ -53,11 +55,12 @@ function RanksPage() {
   };
   return (
     <AppScreen>
-      <PageHeader title="Leaderboard" />
+
       <section className="contest-band" data-enter>
+        <img className="contest-art" src={trophyArt.url} alt="Aura community trophy" />
         <div className="mt-4 flex items-baseline gap-2">
           <h2>{CONTEST_POOL.toLocaleString("en-US")}</h2>
-          <span className="text-lg font-semibold text-gold">GRAM</span>
+          <span className="prize-currency"><GramIcon className="size-6" />GRAM</span>
         </div>
         <div className="contest-split">
           <span>
@@ -68,7 +71,8 @@ function RanksPage() {
           </span>
         </div>
       </section>
-      <div className="segmented-control mt-6" role="tablist" aria-label="Rankings">
+      <div className="segmented-control mt-6 ranking-tabs" role="tablist" aria-label="Rankings" data-tab={tab}>
+        <span className="ranking-tab-indicator" aria-hidden="true" />
         <Button
           role="tab"
           aria-selected={tab === "users"}
@@ -97,7 +101,7 @@ function RanksPage() {
                 <small>02</small>
               </span>
               <span className="podium first">
-                <Companion type="star" size={100} />
+                <Companion type="star" size={100} paused />
                 <small>01</small>
               </span>
               <span className="podium third">
