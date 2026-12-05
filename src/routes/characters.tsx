@@ -1,7 +1,7 @@
 import {createFileRoute} from '@tanstack/react-router';
 import {useEffect,useRef,useState} from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
-import {ArrowLeft,ArrowRight,Check,Swatch,Rocket,BadgeCheck,ShoppingBag} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Check,SwatchBook,Rocket,BadgeCheck} from 'lucide-react';
 import {useServerFn} from '@tanstack/react-start';
 import {toast} from 'sonner';
 import {AppScreen} from '@/components/gram/AppScreen';
@@ -26,10 +26,10 @@ function CharacterCollection(){
  const confirm=async()=>{if(!pending)return;try{const r=await payment.check(pending);if(r.status==='confirmed'){setPending(null);toast.success('Character unlocked')}else toast.info('Transfer is still awaiting confirmation')}catch(e){toast.error(e instanceof Error?e.message:'Confirmation failed')}};
  return <section className="character-fullscreen" aria-label="Character collection" onWheel={e=>{if(Math.abs(e.deltaX)<20||Date.now()-wheelAt.current<450)return;wheelAt.current=Date.now();e.deltaX>0?embla?.scrollNext():embla?.scrollPrev()}}>
   <div className="character-page-viewport" ref={emblaRef}><div className="character-page-track">{characters.map((item,i)=><article key={item.id} className={`character-page-slide ${i===index?'is-selected':''}`} aria-hidden={i!==index}>
-   <div className="character-hero-avatar">{Math.abs(i-index)<=1&&<Companion type={item.id} size={300} paused={i!==index}/>}</div><h1>{item.name}</h1>
+   <div className="character-hero-avatar">{Math.abs(i-index)<=1&&<Companion type={item.id} size={250} paused={i!==index}/>}</div><h1>{item.name}</h1>
   </article>)}</div></div>
   <div className="character-offer" key={current.id}>
-   <div className="character-benefits"><span><i><Swatch/></i><strong>Unique theme</strong></span><span><i><BadgeCheck/></i><strong>Personal avatar</strong></span><span><i><Rocket/></i><strong>Boosts coming soon</strong></span></div>
+   <div className="character-benefits"><span><i><SwatchBook/></i><strong>Unique theme</strong></span><span><i><BadgeCheck/></i><strong>Personal avatar</strong></span><span><i><Rocket/></i><strong>Boosts coming soon</strong></span></div>
    <Button className="character-buy" disabled={payment.busy} onClick={()=>{if(pending){void confirm();return}if(owned){if(payment.account.initData)void save({data:{initData:payment.account.initData,character:current.id}}).then(()=>toast.success('Character equipped')).catch(e=>toast.error(e.message));return}void purchase()}}>
     <span>{pending?'Confirm payment':owned?(offer.free?'Free · Equip':'Equip character'):'Unlock character'}</span><span>{owned?<Check/>:<><GramIcon className="size-5"/>{offer.price.toLocaleString('en-US')}</>}</span>
    </Button>

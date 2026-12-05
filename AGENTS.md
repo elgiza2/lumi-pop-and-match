@@ -55,3 +55,5 @@ use the editor.
 
 - Paid GRAM entitlements use native TON transfers with server-created memo invoices, network verification and atomic settlement; wallet approval alone never grants items.
 - Spin prizes are selected server-side; referral spins are consumed once per verified referral, and the browser only animates committed results.
+- Use the shared CharacterMark glyph for companion navigation and shortcuts, keeping character identity consistent without extra WebGL instances.
+- Keep homepage artwork shared with destination pages through asset pointers; presentation-only changes must preserve mining and payment authorization.

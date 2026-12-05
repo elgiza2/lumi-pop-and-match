@@ -1,5 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { House, Trophy, Ticket, Users, Smile, ChevronDown } from "lucide-react";
+import { House, Trophy, Ticket, Users, ChevronDown } from "lucide-react";
+import { CharacterMark } from "@/components/experience/CharacterMark";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 const items = [
@@ -7,7 +8,7 @@ const items = [
   { to: "/ranks", label: "Top", icon: Trophy },
   { to: "/pass", label: "Pass", icon: Ticket },
   { to: "/refer", label: "Earn", icon: Users },
-  { to: "/characters", label: "Characters", icon: Smile },
+  { to: "/characters", label: "Characters", icon: CharacterMark },
 ] as const;
 export function BottomNav() {
   const { pathname } = useLocation();
@@ -33,7 +34,7 @@ export function BottomNav() {
           aria-expanded={!collapsed}
           onClick={() => setExpanded(!expanded)}
         >
-          {collapsed ? <Smile /> : <ChevronDown />}
+          {collapsed ? <CharacterMark /> : <ChevronDown />}
         </Button>
       )}
       <div className="stone-dock">

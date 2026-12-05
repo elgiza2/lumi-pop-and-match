@@ -118,3 +118,8 @@
 - [x] Keep referral area compact and give tasks visual priority
 - [x] Use only original bot-avatars characters, never generated replacement robots
 - [ ] Add admin screens for Pass requirements and paid campaign review — backend actions exist; admin presentation still needed
+
+## Home and artwork polish
+- [x] Refine home layout with coordinated blue-violet artwork and working navigation
+- [x] Present a clean background-free gold Pass and polish character feature icons
+- [x] Check mobile/desktop pages, character gestures, artwork loading and relevant tests
