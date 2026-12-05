@@ -16,6 +16,7 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AppScreen } from "@/components/gram/AppScreen";
 import { PageHeader } from "@/components/experience/PageHeader";
+import coinArt from "@/assets/ceyo/coin.png.asset.json";
 import { GramMark } from "@/components/gram/GramMark";
 import { GramIcon } from "@/components/gram/GramIcon";
 import { Button } from "@/components/ui/button";
@@ -157,7 +158,7 @@ function WalletPage() {
           usd={gramUsd}
         />
         <AssetRow
-          icon={<GramIcon className="h-9 w-9" />}
+          icon={<img src={coinArt.url} alt="CEYO" className="h-9 w-9 object-contain" />}
           name={COIN_SYMBOL}
           price={prices.coin}
           amount={state.coins.toFixed(2)}

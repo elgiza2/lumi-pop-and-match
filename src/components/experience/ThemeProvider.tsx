@@ -55,7 +55,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
           <Suspense fallback={null}>
             {colors.length > 0 && (
               <GradientASCII
-                colors={["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]}
+                colors={colors}
                 shape="horizon"
                 characters=" =+xX0S8#@"
                 cellSize={18}

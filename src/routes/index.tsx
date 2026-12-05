@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Settings, BadgeCheck, Camera, Wallet, RotateCw, Globe, ChevronRight, Zap } from "lucide-react";
+import { BadgeCheck, ScanLine, WalletCards, Aperture, Globe, ChevronRight, Zap } from "lucide-react";
 import { AppScreen } from "@/components/gram/AppScreen";
 import { Button } from "@/components/ui/button";
 import { GramIcon } from "@/components/gram/GramIcon";
-import { SettingsSheet } from "@/components/home/SettingsSheet";
 import { useMining } from "@/hooks/use-mining";
 import { useCeyoAccount } from "@/hooks/use-ceyo-account";
 import { nextSessionReward, sessionProgress, SESSION_MS } from "@/lib/mining";
@@ -34,7 +33,6 @@ function HomePage() {
   const { state, now, start, claim } = useMining();
   const account = useCeyoAccount();
   const [user, setUser] = useState<TgUser | null>(null);
-  const [settings, setSettings] = useState(false);
   const [clock, setClock] = useState(CAMPAIGN_STARTED_AT);
   useEffect(() => { setUser(getTelegramUser()); setClock(Date.now()); const t = setInterval(() => setClock(Date.now()), 1000); return () => clearInterval(t); }, []);
   const progress = sessionProgress(state, now);
@@ -48,9 +46,9 @@ function HomePage() {
   const left = Math.floor(campaignRemaining(clock) / 1000);
   const balance = state.coins + (mining ? reward * progress : 0);
   const actions = [
-    { label: "Story", Icon: Camera, onClick: shareStory },
-    { label: "Wallet", Icon: Wallet, to: "/wallet" as const },
-    { label: "Spins", Icon: RotateCw, to: "/spin" as const },
+    { label: "Story", Icon: ScanLine, onClick: shareStory },
+    { label: "Wallet", Icon: WalletCards, to: "/wallet" as const },
+    { label: "Spins", Icon: Aperture, to: "/spin" as const },
     { label: "CEYO", Icon: Globe, onClick: () => openTelegramLink(CEYO_SITE) },
   ];
   return (
@@ -60,9 +58,9 @@ function HomePage() {
           {user?.photo_url ? <img src={user.photo_url} alt="" className="home-avatar" /> : <span className="home-avatar">{name.charAt(0)}</span>}
           <div className="min-w-0">
             <strong className="truncate">{name}</strong>
-            <small className={verified ? "is-verified" : ""}><BadgeCheck />{verified ? "Verified" : "Not verified"}</small>
+            
           </div>
-          <Button variant="ghost" size="icon" className="home-settings" aria-label="Settings" onClick={() => setSettings(true)}><Settings /></Button>
+          <span className={`profile-status ${verified ? "is-verified" : ""}`}><BadgeCheck />{verified ? "Verified" : "Not verified"}</span>
         </header>
 
         <section className="home-balance" data-enter>
@@ -77,33 +75,32 @@ function HomePage() {
           {actions.map(({ label, Icon, to, onClick }) => to ? (
             <Link key={label} to={to} className="home-action"><span><Icon /></span>{label}</Link>
           ) : (
-            <button key={label} type="button" className="home-action" onClick={onClick}><span><Icon /></span>{label}</button>
+            <Button key={label} variant="ghost" className="home-action" onClick={onClick}><span><Icon /></span>{label}</Button>
           ))}
         </nav>
 
         <Link to="/ranks" className="whitelist-card" data-enter>
           <div><small>Whitelist prizes</small><strong><GramIcon className="size-6" />{CONTEST_POOL.toLocaleString("en-US")} <em>TON</em></strong></div>
-          <div className="text-right"><small>Contest</small><strong>Open <ChevronRight /></strong></div>
+          <ChevronRight className="size-5 text-muted-foreground" />
         </Link>
 
         <section className="promo-grid" data-enter>
-          <button type="button" className="promo-card" onClick={() => openTelegramLink(COMMUNITY_URL)}>
-            <img src={communityArt.url} alt="" loading="lazy" /><span className="promo-chip">CEYO</span><h3>Community</h3><span className="promo-btn">Join <ChevronRight /></span>
-          </button>
-          <button type="button" className="promo-card" onClick={() => openTelegramLink(CEYO_SITE)}>
-            <img src={roadmapArt.url} alt="" loading="lazy" /><span className="promo-chip">2026</span><h3>Roadmap</h3><span className="promo-btn">Open <ChevronRight /></span>
-          </button>
+          <Button variant="ghost" className="promo-card" onClick={() => openTelegramLink(COMMUNITY_URL)}>
+            <img src={communityArt.url} alt="" loading="lazy" /><h3>Community</h3>
+          </Button>
+          <Link to="/roadmap" className="promo-card">
+            <img src={roadmapArt.url} alt="" loading="lazy" /><h3>Roadmap</h3>
+          </Link>
           <div className="promo-card">
-            <img src={listingArt.url} alt="" loading="lazy" /><span className="promo-chip">Listing</span>
+            <img src={listingArt.url} alt="" loading="lazy" />
             <h3>{Math.floor(left / 86400)}d {String(Math.floor((left % 86400) / 3600)).padStart(2, "0")}:{String(Math.floor((left % 3600) / 60)).padStart(2, "0")}:{String(left % 60).padStart(2, "0")}</h3>
             <span className="promo-sub">CEYO lists on TON</span>
           </div>
           <Link to="/invite" className="promo-card">
-            <img src={friendsArt.url} alt="" loading="lazy" /><span className="promo-chip">Friends</span><h3>Invite</h3><span className="promo-btn">Open <ChevronRight /></span>
+            <img src={friendsArt.url} alt="" loading="lazy" /><h3>Invite</h3>
           </Link>
         </section>
       </div>
-      <SettingsSheet open={settings} onOpenChange={setSettings} />
     </AppScreen>
   );
 }

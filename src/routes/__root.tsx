@@ -160,7 +160,7 @@ function RootComponent() {
           </svg>
           <Outlet />
           <BottomNav />
-          <Toaster theme="dark" position="top-center" />
+          <Toaster theme="dark" position="bottom-center" offset={100} mobileOffset={{bottom:100,left:16,right:16}} toastOptions={{className:"ceyo-toast"}} />
         </ThemeProvider>
       </TonConnectUIProvider>
     </QueryClientProvider>

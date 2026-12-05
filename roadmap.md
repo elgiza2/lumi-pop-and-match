@@ -132,3 +132,12 @@
 - [x] GradientASCII background; ghost icon in app, wallet and bot; new /start image and coin
 - [ ] Connect mining.ceyo.app — domain is held by another Lovable workspace and must be released first
 - [ ] Character upgrades are shown but not yet applied to mining or spins
+
+## Requested activation and clean presentation
+- [ ] Clean home header/actions/prize/promotional cards and add a real Roadmap page
+- [ ] Redesign image-free referrals, podium spacing, stationary light gold Pass and CEYO wallet icon
+- [ ] Enforce 0.1 TON, community membership and one verified friend for a 50,000-capacity Pass
+- [ ] Apply owned-character mining/spin/reward upgrades with truthful availability and NFT roadmap status
+- [ ] Theme entire app per character and reposition notifications
+- [ ] Extend authorized /101 admin with payment history and bot entry; refresh start photo/bold/custom emojis
+- [ ] Run rule tests and browser flows; commit all changes
