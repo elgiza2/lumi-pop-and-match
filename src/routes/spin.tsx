@@ -16,10 +16,10 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { experienceHead } from "@/lib/experience";
 import { rewardImages } from "@/lib/reward-images";
-import spinArt from "@/assets/rebuild/slot.webp.asset.json";
+import spinArt from "@/assets/aura/slot.webp.asset.json";
 export const Route = createFileRoute("/spin")({
   head: () =>
-    experienceHead("Spin", "Daily, mystery and epic LUMI spins. Preview the reward reel."),
+    experienceHead("Spin", "CEYO spin and referral rewards."),
   component: SpinPage,
 });
 const prizes = [
@@ -30,7 +30,7 @@ const prizes = [
   rewardImages.rig,
   rewardImages.plane,
 ];
-const labels = ["LUMI", "Mystery gift", "The Pass", "Wallet", "Mining rig", "Flight"];
+const labels = ["CEYO", "Mystery gift", "The Pass", "Wallet", "Mining rig", "Flight"];
 function SpinPage() {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -68,25 +68,10 @@ function SpinPage() {
   };
   return (
     <AppScreen>
-      <PageHeader title="Lucky spin" subtitle="A little luck goes a long way." back />
-      <section className="spin-cover" data-enter>
-        <img src={spinArt.url} alt="Pink and chrome slot machine with golden coins" />
-        <div>
-          <span className="contest-label">
-            <Sparkles className="size-3" /> LUMI REWARDS
-          </span>
-          <h2>
-            Feeling
-            <br />
-            lucky?
-          </h2>
-          <p>Find your next surprise.</p>
-        </div>
-      </section>
-      <div className="section-heading">
-        <h2>Your spins</h2>
-        <Gift className="size-4 text-muted-foreground" />
-      </div>
+      <PageHeader title="Spin" back />
+      <section className="aura-spin" data-enter><img src={spinArt.url} alt="Opal chrome slot machine" /></section>
+      <div className="spin-credit"><strong>0 spins</strong><span>1 referral = 1 spin</span></div>
+
       <div className="spin-options">
         <Button variant="ghost" className="spin-option" onClick={() => close(true)}>
           <span className="row-icon">
@@ -95,7 +80,7 @@ function SpinPage() {
           <span>
             <strong>Daily spin</strong>
             <small>
-              <Clock className="size-3" /> Daily rewards · preview available
+              <Clock className="size-3" /> Preview · rewards not active
             </small>
           </span>
           <span className="spin-open">
@@ -147,7 +132,7 @@ function SpinPage() {
           {result && (
             <div role="status" className="spin-result">
               <Sparkles className="size-5 text-gold" />
-              Preview complete · LUMI
+              Preview complete · CEYO
             </div>
           )}
           <Button onClick={preview} disabled={busy} className="primary-action w-full">

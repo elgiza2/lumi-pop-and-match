@@ -14,12 +14,12 @@ import { GAME_DAILY_CAP, dayKey } from "@/lib/mining";
 export const Route = createFileRoute("/games")({
   head: () => ({
     meta: [
-      { title: "Games — Lumi" },
-      { name: "description", content: "Play Lumi Flight and 2048 and earn LUMI from every score." },
-      { property: "og:title", content: "Games — Lumi" },
+      { title: "Games — CEYO" },
+      { name: "description", content: "Play Lumi Flight and 2048 and earn CEYO from every score." },
+      { property: "og:title", content: "Games — CEYO" },
       {
         property: "og:description",
-        content: "Play Lumi Flight and 2048 and earn LUMI from every score.",
+        content: "Play Lumi Flight and 2048 and earn CEYO from every score.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -38,7 +38,7 @@ function GamesPage() {
       <header className="mb-5" data-enter>
         <h1 className="text-3xl font-bold">Games</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Earn LUMI from every score · today {earned.toFixed(2)} / {GAME_DAILY_CAP} LUMI
+          Earn CEYO from every score · today {earned.toFixed(2)} / {GAME_DAILY_CAP} CEYO
         </p>
       </header>
       {open === null ? (

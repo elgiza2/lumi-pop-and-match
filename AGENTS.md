@@ -50,3 +50,5 @@ use the editor.
 - Render avatars through the shared client-only Companion boundary using the library's native palette; background colors must not darken character artwork.
 - Character browsing uses full-slide Embla gestures; purchase presentation stays separate from verified ownership and mining rewards to prevent preview purchases granting entitlements.
 - Keep the root navigation mounted and collapse it only on the character screen; shared task artwork and actions must remain consistent on both task destinations.
+
+- Campaign submission drafts stay separate from admin-published tasks; browser drafts cannot charge fees, publish campaigns, issue Passes or credit referral spins, so deferred integrations never create financial entitlements.

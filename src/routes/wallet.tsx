@@ -436,11 +436,11 @@ function WithdrawSheet({
     },
     {
       id: "balance",
-      label: asset === "LUMI" ? `Reach ${MIN_WITHDRAWAL} LUMI` : "Add GRAM balance",
+      label: asset === "LUMI" ? `Reach ${MIN_WITHDRAWAL} CEYO` : "Add GRAM balance",
       detail:
         asset === "LUMI"
-          ? `${amount.toFixed(2)} / ${MIN_WITHDRAWAL} LUMI minimum`
-          : "Convert LUMI to GRAM first",
+          ? `${amount.toFixed(2)} / ${MIN_WITHDRAWAL} CEYO minimum`
+          : "Convert CEYO to GRAM first",
       done: check.balanceOk,
     },
   ];
@@ -475,7 +475,7 @@ function WithdrawSheet({
           const active = item.id === asset;
           return (
             <button
-              key={item.id}
+              key={item.id === "LUMI" ? "CEYO" : item.id}
               type="button"
               role="radio"
               aria-checked={active}
@@ -484,7 +484,7 @@ function WithdrawSheet({
             >
               {item.icon}
               <span className="min-w-0">
-                <span className="block font-display text-sm font-bold">{item.id}</span>
+                <span className="block font-display text-sm font-bold">{item.id === "LUMI" ? "CEYO" : item.id}</span>
                 <span className="block truncate text-xs text-muted-foreground tabular-nums">
                   Balance {item.balance}
                 </span>

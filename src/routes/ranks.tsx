@@ -15,7 +15,7 @@ import {
 import { AppScreen } from "@/components/gram/AppScreen";
 import { PageHeader } from "@/components/experience/PageHeader";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Drawer, DrawerContent, DrawerTitle, DrawerDescription } from "@/components/ui/drawer";
 import {
   channelUsername,
   CONTEST_POOL,
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/ranks")({
   head: () =>
     experienceHead(
       "Rankings",
-      "The LUMI community competition. 30,000 GRAM for top users and channels.",
+      "The CEYO community competition. 30,000 GRAM for top users and channels.",
     ),
   component: RanksPage,
 });
@@ -53,14 +53,8 @@ function RanksPage() {
   };
   return (
     <AppScreen>
-      <PageHeader title="Leaderboard" subtitle="Big communities. Bigger possibilities." />
+      <PageHeader title="Leaderboard" />
       <section className="contest-band" data-enter>
-        <div className="flex items-center justify-between">
-          <span className="contest-label">
-            <Trophy className="size-4" /> COMMUNITY CONTEST
-          </span>
-          <span className="text-xs text-gold">Prize pool</span>
-        </div>
         <div className="mt-4 flex items-baseline gap-2">
           <h2>{CONTEST_POOL.toLocaleString("en-US")}</h2>
           <span className="text-lg font-semibold text-gold">GRAM</span>
@@ -94,7 +88,7 @@ function RanksPage() {
           <Megaphone /> Top channels
         </Button>
       </div>
-      <section role="tabpanel" className="mt-6" data-enter>
+      <section key={tab} role="tabpanel" className="mt-6 earn-panel" data-enter>
         {tab === "users" ? (
           <>
             <div className="ranking-podium">
@@ -112,11 +106,8 @@ function RanksPage() {
               </span>
             </div>
             <div className="empty-ranking">
-              <h3>The race is coming</h3>
-              <p>Verified rankings will appear here.</p>
-              <span className="inline-flex items-center gap-2 text-xs text-primary">
-                <ShieldCheck className="size-4" /> Qualified referrals only
-              </span>
+              <h3>No ranked users yet</h3>
+              
             </div>
           </>
         ) : (
@@ -157,48 +148,19 @@ function RanksPage() {
               <div className="empty-ranking">
                 <Megaphone className="mx-auto mb-4 size-9 text-muted-foreground" />
                 <h3>Your channel belongs here</h3>
-                <p>Get your community ready for the competition.</p>
+                
               </div>
             )}
-            <section className="channel-how">
-              <h3>Grow together</h3>
-              <div>
-                <span className="row-icon">
-                  <ShieldCheck />
-                </span>
-                <span>
-                  <strong>Add the bot as an admin</strong>
-                  <small>@{BOT_USERNAME} · allow posting</small>
-                </span>
-              </div>
-              <div>
-                <span className="row-icon gold">
-                  <Send />
-                </span>
-                <span>
-                  <strong>Two posts every day</strong>
-                  <small>Scheduled posting will activate later</small>
-                </span>
-              </div>
-              <div>
-                <span className="row-icon rose">
-                  <LinkIcon />
-                </span>
-                <span>
-                  <strong>More referrals. More points.</strong>
-                  <small>Verified referrals count toward your rank</small>
-                </span>
-              </div>
-            </section>
+
           </>
         )}
       </section>
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="channel-dialog">
-          <DialogTitle>Add your channel</DialogTitle>
-          <DialogDescription>
+      <Drawer shouldScaleBackground={false} open={open} onOpenChange={setOpen}>
+        <DrawerContent className="ceyo-sheet">
+          <DrawerTitle>Add your channel</DrawerTitle>
+          <DrawerDescription>
             Prepare your channel now. Registration and posting are not active yet.
-          </DialogDescription>
+          </DrawerDescription>
           <div className="feature-rows">
             <div>
               <ShieldCheck className="size-5 text-primary" />
@@ -226,8 +188,8 @@ function RanksPage() {
           <Button onClick={save} className="primary-action">
             <Check /> Save draft
           </Button>
-        </DialogContent>
-      </Dialog>
+        </DrawerContent>
+      </Drawer>
     </AppScreen>
   );
 }

@@ -13,10 +13,10 @@ import { serverPurchaseTx, shortAddress } from "@/lib/payments";
 
 export const Route = createFileRoute("/servers")({
   head: () => ({ meta: [
-    { title: "Pengu NFTs — LUMI" },
-    { name: "description", content: "Collect 9 Pengu NFTs from 1 TON. Each NFT boosts your LUMI mining." },
-    { property: "og:title", content: "Pengu NFTs — LUMI" },
-    { property: "og:description", content: "Collect 9 Pengu NFTs that boost your LUMI mining." },
+    { title: "Pengu NFTs — CEYO" },
+    { name: "description", content: "Collect 9 Pengu NFTs from 1 TON. Each NFT boosts your CEYO mining." },
+    { property: "og:title", content: "Pengu NFTs — CEYO" },
+    { property: "og:description", content: "Collect 9 Pengu NFTs that boost your CEYO mining." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),

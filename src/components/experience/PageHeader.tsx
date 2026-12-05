@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronLeft, Wallet } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 export function PageHeader({
   title,
@@ -31,17 +31,6 @@ export function PageHeader({
           {subtitle && <p className="header-subtitle">{subtitle}</p>}
         </div>
       </div>
-      <Button
-        asChild
-        variant="secondary"
-        size="icon"
-        className="size-11 rounded-full"
-        title="Wallet"
-      >
-        <Link to="/wallet">
-          <Wallet className="size-5" />
-        </Link>
-      </Button>
     </header>
   );
 }

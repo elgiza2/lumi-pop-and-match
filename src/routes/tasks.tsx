@@ -8,7 +8,7 @@ export const Route = createFileRoute("/tasks")({
   head: () =>
     experienceHead(
       "Community Tasks",
-      "Complete LUMI community tasks and view your confirmed rewards.",
+      "Complete CEYO community tasks and view your confirmed rewards.",
     ),
   loader: ({ context }) => context.queryClient.ensureQueryData(pricesQuery),
   component: TasksPage,

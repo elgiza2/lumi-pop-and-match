@@ -4,6 +4,7 @@ export interface GramTask {
   handle: string;
   url: string;
   kind: "channel" | "group" | "app";
+  image_url?: string | null;
 }
 
 export const TASKS: GramTask[] = [

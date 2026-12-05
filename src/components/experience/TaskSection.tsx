@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ArrowUpRight, Check, Clock, Send, Play, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMining } from "@/hooks/use-mining";
 import { useTasks } from "@/hooks/use-tasks";
@@ -8,7 +8,7 @@ import { TASK_USD, usdToCoins } from "@/lib/mining";
 import { haptic, openTelegramLink } from "@/lib/telegram";
 import type { GramTask } from "@/lib/tasks";
 import { toast } from "sonner";
-import { rewardImages } from "@/lib/reward-images";
+import { TaskCampaign } from "./TaskCampaign";
 export function TaskSection({ coinPrice }: { coinPrice: number | null }) {
   const { state, completeTaskReward } = useMining();
   const { tasks, error, isLoading } = useTasks();
@@ -17,12 +17,6 @@ export function TaskSection({ coinPrice }: { coinPrice: number | null }) {
   return (
     <div className="task-list illustrated-tasks">
       <div className="task-row">
-        <span className="task-art">
-          <img src={rewardImages.coin.url} alt="" />
-          <span>
-            <Play />
-          </span>
-        </span>
         <div>
           <strong>Watch an ad</strong>
           <small>{ads.pending ? "Awaiting provider confirmation" : "Sponsored reward"}</small>
@@ -34,7 +28,6 @@ export function TaskSection({ coinPrice }: { coinPrice: number | null }) {
           disabled={ads.busy}
           onClick={() => ads.showAd().catch((e) => toast.error(e.message))}
         >
-          {ads.busy ? <Loader2 className="animate-spin" /> : <Play />}
           {ads.busy ? "Loading" : "Go"}
         </Button>
       </div>
@@ -62,6 +55,7 @@ export function TaskSection({ coinPrice }: { coinPrice: number | null }) {
           New community tasks will appear here.
         </p>
       )}
+      <TaskCampaign />
     </div>
   );
 }
@@ -84,25 +78,10 @@ function TaskRow({
   }, [phase]);
   return (
     <div className="task-row">
-      <span className="task-art" data-kind={task.kind}>
-        <img
-          src={
-            (task.kind === "channel"
-              ? rewardImages.plane
-              : task.kind === "group"
-                ? rewardImages.gift
-                : rewardImages.rig
-            ).url
-          }
-          alt=""
-        />
-        <span>
-          <Send />
-        </span>
-      </span>
+      {task.image_url && <span className="task-art"><img src={task.image_url} alt="" /></span>}
       <div>
         <strong>{task.title}</strong>
-        <small>{done ? "Completed" : `+$${TASK_USD} in LUMI`}</small>
+        <small>{done ? "Completed" : `+$${TASK_USD} in CEYO`}</small>
       </div>
       <Button
         variant="secondary"
@@ -118,7 +97,6 @@ function TaskRow({
           }
         }}
       >
-        {done ? <Check /> : phase === "checking" ? <Clock /> : <ArrowUpRight />}
         {done ? "Done" : phase === "checking" ? "Checking" : phase === "ready" ? "Claim" : "Go"}
       </Button>
     </div>

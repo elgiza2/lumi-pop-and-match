@@ -2391,3 +2391,72 @@ html[data-character="ghost"] {
 .character-selector {
   position: relative;
 }
+
+/* CEYO: quiet, opal artwork and compact interaction. */
+:root { --aura-surface: oklch(0.94 0.025 285); --aura-ink: oklch(0.22 0.035 245); }
+.character-dock.is-collapsed .stone-dock { opacity: 1; transform: none; pointer-events: auto; width: min(290px, calc(100vw - 40px)); padding: 5px; }
+.character-dock.is-collapsed .dock-link { height: 40px; gap: 0; }
+.character-dock.is-collapsed .dock-link span { max-height: 0; opacity: 0; overflow: hidden; }
+.character-dock.is-collapsed .dock-link svg { width: 19px; height: 19px; }
+.character-dock .stone-dock { transition: width .4s ease, padding .4s ease, transform .4s ease; }
+.dock-link span { transition: opacity .3s, max-height .3s; max-height: 20px; }
+.character-dock.is-collapsed .dock-indicator { height: calc(100% - 10px); top: 5px; }
+.character-perks { gap: 7px; margin: 0 0 26px; color: var(--foreground); }
+.character-perks .perk-symbol { width: 38px; height: 38px; border-radius: 50%; background: transparent; color: var(--primary); }
+.character-perks .perk-symbol svg { width: 21px; height: 21px; stroke-width: 1.5; }
+.character-buy { width: 220px; height: 52px; border-radius: 16px; justify-content: space-between; padding: 0 18px; font-size: 15px; }
+.character-buy > span { display: inline-flex; align-items: center; gap: 7px; border: 0; opacity: 1; padding: 0; font-size: 15px; }
+.character-buy.is-free { justify-content: center; }
+.character-selector { border: 0; background: transparent; gap: 7px; }
+.character-selector-item { background: var(--card); }
+.character-selector-item[aria-pressed="true"] { background: var(--primary); box-shadow: none; transform: translateY(-3px); }
+.ceyo-home { text-align: center; }
+.ceyo-balance p { color: var(--primary); font-size: 13px; font-weight: 700; }
+.ceyo-balance h1 { font-size: 50px; font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; }
+.home-character { display: flex; width: 100%; height: 290px; padding: 0; background: transparent; }
+.home-character:hover { background: transparent; }
+.home-character canvas { max-width: 100%; }
+.home-mine { width: min(100%, 310px); margin: 4px auto 24px; border-radius: 18px; }
+.aura-card-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.aura-card { display: flex; flex-direction: column; width: 100%; height: auto; gap: 0; padding: 0; overflow: hidden; border-radius: 18px; background: var(--aura-surface); color: var(--aura-ink); }
+.aura-card:hover { background: var(--aura-surface); }
+.aura-card img { width: 100%; aspect-ratio: 1.1; object-fit: cover; }
+.aura-card > span { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 15px; font-size: 15px; }
+.aura-card svg { width: 16px; height: 16px; }
+.home-utility-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; margin: 20px 0; }
+.home-utility-grid a { height: 64px; flex-direction: column; gap: 8px; font-size: 10px; padding: 5px; }
+.listing-band { border: 0; background: transparent; padding-inline: 0; margin-top: 22px; }
+.ceyo-pass { position: relative; margin: 8px 0 30px; overflow: hidden; border-radius: 22px; background: var(--aura-surface); color: var(--aura-ink); }
+.ceyo-pass img { width: 100%; aspect-ratio: 1.25; object-fit: cover; }
+.ceyo-pass > div { display: flex; justify-content: space-between; align-items: center; padding: 0 20px 22px; }
+.ceyo-pass h1 { font-size: 23px; font-weight: 600; }
+.ceyo-pass span { font-size: 11px; }
+.pass-empty { padding: 28px 0 40px; text-align: center; color: var(--muted-foreground); font-size: 13px; }
+.illustrated-tasks .task-row { border: 0; padding: 16px 0; }
+.illustrated-tasks .task-row > div { flex: 1; min-width: 0; }
+.illustrated-tasks .task-row strong { white-space: normal; overflow-wrap: anywhere; }
+.illustrated-tasks .task-go { background: var(--primary); color: var(--primary-foreground); border: 0; height: 36px; min-width: 65px; font-weight: 700; }
+.add-task-action { width: 100%; margin-top: 25px; height: 46px; border-radius: 18px; }
+.ceyo-sheet { width: 100%; max-width: 580px; margin-inline: auto; padding: 12px 24px 32px; gap: 18px; max-height: 90dvh; overflow-y: auto; border-radius: 26px 26px 0 0; background: var(--popover); }
+.ceyo-sheet > div:first-child { margin-top: 0; margin-bottom: 4px; }
+.campaign-price { display: flex; align-items: center; gap: 9px; padding-block: 12px; }
+.campaign-price > span { margin-left: auto; font-size: 12px; color: var(--muted-foreground); }
+.campaign-form { display: grid; gap: 14px; }
+.campaign-form label { font-size: 12px; color: var(--muted-foreground); }
+.campaign-form input, .campaign-form select { display: block; width: 100%; height: 46px; margin-top: 6px; border-radius: 10px; background: var(--secondary); color: var(--foreground); padding: 0 12px; }
+.contest-band { background: transparent; border: 0; box-shadow: none; border-radius: 0; text-align: center; padding: 10px 0; }
+.contest-band > div { justify-content: center; }
+.contest-band h2 { font-size: 48px; font-weight: 600; }
+.contest-split { gap: 20px; font-size: 11px; }
+.ranking-podium { gap: 10px; height: 230px; }
+.podium, .podium.first { border: 0; background: transparent; width: 110px; }
+.podium small { border-radius: 50%; background: var(--secondary); padding: 6px 9px; }
+.aura-spin { border-radius: 22px; overflow: hidden; width: 100%; background: var(--aura-surface); }
+.aura-spin img { display: block; width: 100%; height: 300px; object-fit: contain; }
+.spin-credit { display: flex; align-items: center; justify-content: space-between; margin: 23px 0 8px; }
+.spin-credit strong { font-size: 22px; }
+.spin-credit span { color: var(--muted-foreground); font-size: 12px; }
+.spin-option { border: 0; height: 78px; }
+.wallet-overview { background: transparent; padding: 10px 0; }
+@media(max-width:380px) { .home-character { height: 250px; } .home-character canvas { max-height: 260px; max-width: 260px; } .character-perks { gap: 2px; } .character-perks .perk-symbol { width: 35px; } .aura-spin img { height: 250px; } }
+@media(prefers-reduced-motion:reduce) { .character-dock .stone-dock, .dock-link span { transition: none; } }

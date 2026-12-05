@@ -97,8 +97,10 @@
 - [x] Expand character collection with paid prices spanning 3–5000 GRAM and varied display-only abilities
 
 ## CEYO page refinement
-- [ ] Compact navigation with all five destinations visible; polish character perks and GRAM purchase icon
-- [ ] Simplify home, Pass, rankings, wallet and spin; improve page transitions
-- [ ] Simplify tasks and invitation actions; add task submission entry
-- [ ] Verify screens and tests; save changes
-- [ ] Connect custom task images, Pass conditions, task campaign rewards and referral spins — database work was deferred; reward definition needs confirmation
+- [x] Compact navigation with all five destinations visible; polish character perks and GRAM purchase icon
+- [x] Simplify home, Pass, rankings, wallet and spin; improve page transitions
+- [x] Simplify tasks and invitation actions; add task submission entry
+- [x] Verify screens and tests; save changes
+- [ ] Connect admin-uploaded task images, configurable Pass requirements, verified Pass badges/user characters in live rankings, 1 GRAM campaign payments targeting 1000 users, and single-use referral spins — blocked by the earlier database deferral; no financial entitlement is granted by the preview
+
+- [x] Confirmed: adding a task costs 1 GRAM and targets 1000 users; new Aura imagery applied
