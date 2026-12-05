@@ -24,6 +24,7 @@ import {
   experienceHead,
 } from "@/lib/experience";
 import { BOT_USERNAME } from "@/lib/bot";
+import { Companion } from "@/components/experience/Companion";
 export const Route = createFileRoute("/ranks")({
   head: () =>
     experienceHead(
@@ -52,7 +53,7 @@ function RanksPage() {
   };
   return (
     <AppScreen>
-      <PageHeader title="The leaderboard" subtitle="A little competition. A lot to win." />
+      <PageHeader title="Leaderboard" subtitle="Big communities. Bigger possibilities." />
       <section className="contest-band" data-enter>
         <div className="flex items-center justify-between">
           <span className="contest-label">
@@ -98,15 +99,15 @@ function RanksPage() {
           <>
             <div className="ranking-podium">
               <span className="podium second">
-                <Trophy />
+                <Companion type="drop" size={70} paused />
                 <small>02</small>
               </span>
               <span className="podium first">
-                <Trophy />
+                <Companion type="star" size={100} />
                 <small>01</small>
               </span>
               <span className="podium third">
-                <Trophy />
+                <Companion type="flower" size={70} paused />
                 <small>03</small>
               </span>
             </div>

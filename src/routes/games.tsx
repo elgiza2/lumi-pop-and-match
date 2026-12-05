@@ -6,8 +6,9 @@ import { LumiFlight } from "@/components/games/LumiFlight";
 import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useMining } from "@/hooks/use-mining";
-import flightArt from "@/assets/pengu/game-flight.webp.asset.json";
-import g2048Art from "@/assets/pengu/game-2048.webp.asset.json";
+import flightArt from "@/assets/rebuild/reward-plane.webp.asset.json";
+import g2048Art from "@/assets/rebuild/reward-rig.webp.asset.json";
+import { Button } from "@/components/ui/button";
 import { GAME_DAILY_CAP, dayKey } from "@/lib/mining";
 
 export const Route = createFileRoute("/games")({
@@ -42,32 +43,50 @@ function GamesPage() {
       </header>
       {open === null ? (
         <div className="grid grid-cols-2 gap-3" data-enter>
-          {([
+          {[
             { id: "flight" as const, name: "Lumi Flight", art: flightArt },
             { id: "g2048" as const, name: "2048", art: g2048Art },
-          ]).map((game) => (
-            <button
+          ].map((game) => (
+            <Button
+              variant="ghost"
               key={game.id}
               type="button"
               onClick={() => setOpen(game.id)}
-              className="group relative overflow-hidden rounded-[28px] border border-border text-left transition active:scale-[0.98]"
+              className="group relative h-auto overflow-hidden rounded-[22px] border border-border p-0 text-left transition active:scale-[0.98]"
             >
-              <img src={game.art.url} alt={game.name} width={1152} height={1440} className="aspect-[4/5] w-full object-cover" />
+              <img
+                src={game.art.url}
+                alt={game.name}
+                width={1152}
+                height={1440}
+                className="aspect-[4/5] w-full object-cover"
+              />
               <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background to-transparent p-3 pt-10 font-display text-base font-bold">
                 {game.name}
               </span>
-            </button>
+            </Button>
           ))}
         </div>
       ) : (
         <div data-enter>
-          <button type="button" onClick={() => setOpen(null)} className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground">
+          <Button
+            variant="ghost"
+            type="button"
+            onClick={() => setOpen(null)}
+            className="mb-3 inline-flex items-center gap-1.5 px-0 text-sm font-semibold text-muted-foreground"
+          >
             <ArrowLeft className="h-4 w-4" /> All games
-          </button>
+          </Button>
           {open === "flight" ? (
-            <LumiFlight onStart={() => startGame("flight")} onFinish={(score, proof) => rewardGame("flight", score, proof)} />
+            <LumiFlight
+              onStart={() => startGame("flight")}
+              onFinish={(score, proof) => rewardGame("flight", score, proof)}
+            />
           ) : (
-            <Game2048 onStart={() => startGame("g2048")} onFinish={(score, proof) => rewardGame("g2048", score, proof)} />
+            <Game2048
+              onStart={() => startGame("g2048")}
+              onFinish={(score, proof) => rewardGame("g2048", score, proof)}
+            />
           )}
         </div>
       )}

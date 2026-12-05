@@ -36,6 +36,7 @@ import {
 import { shortAddress, withdrawalFeeTx } from "@/lib/payments";
 import { rewardImages } from "@/lib/reward-images";
 import { haptic } from "@/lib/telegram";
+import walletArtwork from "@/assets/rebuild/wallet.webp.asset.json";
 
 export const Route = createFileRoute("/wallet")({
   head: () => ({
@@ -99,6 +100,11 @@ function WalletPage() {
     <AppScreen>
       <PageHeader title="Your wallet" subtitle="On the TON network" back />
       <section className="wallet-overview" data-enter>
+        <img
+          className="wallet-artwork"
+          src={walletArtwork.url}
+          alt="Blue wallet and floating coins"
+        />
         <p>GRAM balance</p>
         <h2>
           <GramIcon className="size-11" />

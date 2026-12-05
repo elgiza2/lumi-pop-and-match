@@ -83,7 +83,7 @@
 - [x] Save requested changes with a descriptive commit
 
 ## Visual rebuild after reference feedback
-- [ ] Rebuild home, spin, pass, rankings, referrals and character presentation
-- [ ] Make Heatwave visible and verify genuine animated avatars
-- [ ] Replace card artwork and verify small phone and desktop layouts
-- [ ] Run relevant tests, inspect preview and commit frontend-only changes
+- [x] Rebuild home, spin, pass, rankings, referrals and character presentation
+- [x] Make Heatwave visible and verify genuine animated avatars
+- [x] Replace card artwork and verify small phone and desktop layouts
+- [x] Run relevant tests, inspect preview and commit frontend-only changes

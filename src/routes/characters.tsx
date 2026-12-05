@@ -1,5 +1,5 @@
-import { createFileRoute, ClientOnly } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, Check, Palette, Sparkles, Zap } from "lucide-react";
 import { AppScreen } from "@/components/gram/AppScreen";
@@ -8,7 +8,6 @@ import { PageHeader } from "@/components/experience/PageHeader";
 import { useCharacter } from "@/components/experience/ThemeProvider";
 import { characters, experienceHead } from "@/lib/experience";
 import { Companion } from "@/components/experience/Companion";
-const Avatar = lazy(() => import("@/components/experience/CharacterAvatar"));
 export const Route = createFileRoute("/characters")({
   head: () =>
     experienceHead(
@@ -52,7 +51,10 @@ function CharacterCollection() {
   return (
     <AppScreen>
       <PageHeader title="Characters" subtitle="A new character. A whole new world." />
-      <div className="collection-heading"><span>THE ORIGINALS</span><span>{String(index + 1).padStart(2, "0")} / 05</span></div>
+      <div className="collection-heading">
+        <span>THE ORIGINALS</span>
+        <span>{String(index + 1).padStart(2, "0")} / 05</span>
+      </div>
       <section className="character-stage" data-enter>
         <div className="character-carousel" ref={emblaRef}>
           <div className="flex">

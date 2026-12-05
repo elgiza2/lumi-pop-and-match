@@ -24,10 +24,11 @@ export default function CharacterAvatar({
       size={size}
       paused={paused || reduced}
       shading="plastic"
-      brightness={1.15}
+      brightness={1.4}
       saturation={1.8}
-      highlight={1.5}
-      rim={0.8}
+      shadow={0.12}
+      highlight={1.9}
+      rim={1.2}
     />
   );
 }

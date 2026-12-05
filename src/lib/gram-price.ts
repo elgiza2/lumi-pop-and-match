@@ -1,4 +1,5 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
+import { useHydrated } from "@tanstack/react-router";
 
 /** GRAM is the native TON asset on STON.fi; LUMI is the in-game coin's market. */
 const STON_ASSET = "https://api.ston.fi/v1/assets/";
@@ -30,7 +31,10 @@ const fetchAssetUsd = async (address: string): Promise<number | null> => {
 };
 
 export const fetchPrices = async (): Promise<Prices> => {
-  const [gram, coin] = await Promise.all([fetchAssetUsd(GRAM_ADDRESS), fetchAssetUsd(COIN_ADDRESS)]);
+  const [gram, coin] = await Promise.all([
+    fetchAssetUsd(GRAM_ADDRESS),
+    fetchAssetUsd(COIN_ADDRESS),
+  ]);
   return { gram, coin, updatedAt: Date.now() };
 };
 
@@ -45,12 +49,13 @@ export const pricesQuery = queryOptions({
 
 /** Uses the SSR-serialized loader prices on first paint to avoid hydration mismatches and page flashes. */
 export const usePrices = (initialData: Prices): Prices => {
+  const hydrated = useHydrated();
   const { data } = useQuery({
     ...pricesQuery,
     initialData,
     initialDataUpdatedAt: initialData.updatedAt,
   });
-  return data;
+  return hydrated ? data : initialData;
 };
 
 export const formatUsd = (value: number) =>

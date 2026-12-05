@@ -11,7 +11,11 @@ import {
 import { ClientOnly } from "@tanstack/react-router";
 import { characters, type CharacterId } from "@/lib/experience";
 const Heatwave = lazy(() => import("@/components/effects/Heatwave.jsx"));
-const ThemeContext = createContext<{ ready: boolean; character: CharacterId; select: (id: CharacterId) => void }>({
+const ThemeContext = createContext<{
+  ready: boolean;
+  character: CharacterId;
+  select: (id: CharacterId) => void;
+}>({
   ready: false,
   character: "clover",
   select: () => {},

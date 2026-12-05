@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronLeft, Wallet, Sparkles } from "lucide-react";
+import { ChevronLeft, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 export function PageHeader({
   title,

@@ -12,6 +12,7 @@ import { REFERRAL_USD } from "@/lib/mining";
 import { experienceHead } from "@/lib/experience";
 import { haptic, openTelegramLink } from "@/lib/telegram";
 import { toast } from "sonner";
+import { Companion } from "@/components/experience/Companion";
 export const Route = createFileRoute("/refer")({
   head: () =>
     experienceHead(
@@ -39,7 +40,7 @@ function ReferPage() {
   };
   return (
     <AppScreen>
-      <PageHeader title="Better together" subtitle="Your friends. Your community." />
+      <PageHeader title="Friends & tasks" subtitle="Good things are better together." />
       <div className="segmented-control" role="tablist" aria-label="Friends and tasks">
         <Button
           role="tab"
@@ -66,6 +67,11 @@ function ReferPage() {
         ) : (
           <>
             <div className="referral-offer mt-7">
+              <div className="friends-companions">
+                <Companion type="clover" size={128} />
+                <Companion type="flower" size={150} />
+                <Companion type="star" size={128} />
+              </div>
               <h2>${REFERRAL_USD}</h2>
               <h3>For every qualified friend</h3>
               <p>Earn rewards in LUMI. Grow together.</p>
