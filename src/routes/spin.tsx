@@ -10,7 +10,7 @@ import {experienceHead} from '@/lib/experience';
 import {spinModes,spinOdds,type SpinMode} from '@/lib/ceyo-economy';
 import {useCeyoPayment} from '@/hooks/use-ceyo-account';
 import {claimReferralSpin} from '@/lib/ceyo.functions';
-import spinArt from '@/assets/grain/slot.webp.asset.json';
+import spinArt from '@/assets/glass/slot.webp.asset.json';
 export const Route=createFileRoute('/spin')({head:()=>experienceHead('Spin','Referral and GRAM spins with published CEYO odds.'),component:SpinPage});
 function SpinPage(){const payment=useCeyoPayment();const referralSpin=useServerFn(claimReferralSpin);const [mode,setMode]=useState<SpinMode>('referral');const [pending,setPending]=useState<string|null>(null);const [result,setResult]=useState<number|null>(null);const reel=useRef<HTMLDivElement>(null);const selected=spinModes.find(x=>x.id===mode)??spinModes[0];const spins=payment.account.data?.spins??0;
  const reveal=(reward:number)=>{setResult(null);const target=selected.rewards.findIndex(x=>x===reward);const element=reel.current;if(!element){setResult(reward);return}const animation=element.animate([{transform:'translateX(0)'},{transform:`translateX(${-((15+Math.max(0,target))*116)}px)`}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?1:2600,easing:'cubic-bezier(.12,.75,.15,1)',fill:'forwards'});animation.onfinish=()=>setResult(reward)};

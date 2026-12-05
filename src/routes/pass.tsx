@@ -10,7 +10,7 @@ import {experienceHead} from '@/lib/experience';
 import {openTelegramLink} from '@/lib/telegram';
 import {readPassRequirements,claimCeyoPass} from '@/lib/ceyo.functions';
 import {useCeyoPayment} from '@/hooks/use-ceyo-account';
-import passArt from '@/assets/grain/pass.webp.asset.json';
+import passArt from '@/assets/glass/pass.webp.asset.json';
 export const Route=createFileRoute('/pass')({head:()=>experienceHead('Pass','Your CEYO Pass and confirmed requirements.'),component:PassPage});
 function PassPage(){const read=useServerFn(readPassRequirements);const claim=useServerFn(claimCeyoPass);const payment=useCeyoPayment();const [orders,setOrders]=useState<Record<string,string>>({});
  const requirements=useQuery({queryKey:['ceyo-pass-requirements'],queryFn:()=>read(),staleTime:30000});const account=payment.account.data;const done=new Set(account?.completed??[]);const list=requirements.data??[];
