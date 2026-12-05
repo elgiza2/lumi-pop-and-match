@@ -11,6 +11,10 @@ export default function CharacterAvatar({
   paused?: boolean;
 }) {
   const [reduced, setReduced] = useState(false);
+  const [color, setColor] = useState<string>();
+  useEffect(() => {
+    setColor(getComputedStyle(document.documentElement).getPropertyValue(`--bot-${type}`).trim());
+  }, [type]);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setReduced(media.matches);
@@ -23,11 +27,14 @@ export default function CharacterAvatar({
       type={type}
       size={size}
       paused={paused || reduced}
-      shading="plastic"
-      brightness={1.4}
-      saturation={1.8}
+      shading="smooth"
+      {...(color ? { color } : {})}
+      interactive={false}
+      speed={0.55}
+      brightness={1.1}
+      saturation={1.25}
       shadow={0.12}
-      highlight={1.9}
+      highlight={1.3}
       rim={1.2}
     />
   );

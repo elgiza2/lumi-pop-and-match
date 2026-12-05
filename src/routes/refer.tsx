@@ -21,7 +21,6 @@ export const Route = createFileRoute("/refer")({
 function ReferPage() {
   const prices = usePrices(Route.useLoaderData());
   const referrals = useReferrals();
-  const [tab, setTab] = useState<"friends" | "tasks">("friends");
   const [copied, setCopied] = useState(false);
   const link = referrals.data ? inviteLink(referrals.data.userId) : null;
   const copy = async () => {
@@ -36,47 +35,12 @@ function ReferPage() {
   };
   return (
     <AppScreen>
-      <div className="earn-tabs" role="tablist" aria-label="Referrals and tasks" data-tab={tab}>
-        <span className="earn-tab-indicator" aria-hidden="true" />
-        <Button
-          role="tab"
-          id="referrals-tab"
-          aria-controls="earn-panel"
-          aria-selected={tab === "friends"}
-          variant="ghost"
-          className={tab === "friends" ? "selected" : ""}
-          onClick={() => setTab("friends")}
-        >
-          <Users /> Referrals
-        </Button>
-        <Button
-          role="tab"
-          id="tasks-tab"
-          aria-controls="earn-panel"
-          aria-selected={tab === "tasks"}
-          variant="ghost"
-          className={tab === "tasks" ? "selected" : ""}
-          onClick={() => setTab("tasks")}
-        >
-          <ListChecks /> Tasks
-        </Button>
-      </div>
-      <section
-        key={tab}
-        id="earn-panel"
-        role="tabpanel"
-        aria-labelledby={tab === "friends" ? "referrals-tab" : "tasks-tab"}
-        className="earn-panel"
-      >
-        {tab === "tasks" ? (
-          <TaskSection coinPrice={prices.coin} />
-        ) : (
-          <>
+      <section className="earn-unified">
             <div className="referral-offer earn-offer">
               <div className="friends-companions">
-                <Companion type="clover" size={128} />
-                <Companion type="flower" size={150} />
-                <Companion type="star" size={128} />
+                <Companion type="clover" size={92} paused />
+                <Companion type="flower" size={130} paused />
+                <Companion type="star" size={92} paused />
               </div>
               <h2>${REFERRAL_USD}</h2>
               <h3>Per qualified referral</h3>
@@ -162,9 +126,9 @@ function ReferPage() {
                 </Button>
               </div>
             )}
-          </>
-        )}
       </section>
+      <div className="section-heading"><h2>Tasks</h2></div>
+      <TaskSection coinPrice={prices.coin} />
     </AppScreen>
   );
 }

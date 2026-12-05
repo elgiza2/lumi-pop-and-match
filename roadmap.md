@@ -104,3 +104,14 @@
 - [ ] Connect admin-uploaded task images, configurable Pass requirements, verified Pass badges/user characters in live rankings, 1 GRAM campaign payments targeting 1000 users, and single-use referral spins — blocked by the earlier database deferral; no financial entitlement is granted by the preview
 
 - [x] Confirmed: adding a task costs 1 GRAM and targets 1000 users; new Aura imagery applied
+
+## CEYO full refinement and activation
+- [ ] Remove green/yellow; use uploaded Suno reference grainy Aura artwork without backgrounds
+- [ ] Reduce character rendering lag; merge understandable abilities and purchase action
+- [ ] Merge referrals/tasks; move link-only task addition above tasks
+- [ ] Redesign home, Pass, rankings, all spin modes; remove Games action
+- [ ] Configure Telegram communities and securely saved bot token
+- [ ] Activate verified GRAM payments and paid spins after currency, prices, prize rules are confirmed
+- [ ] Connect admin-managed task/Pass artwork and requirements, leaderboard companions and verified referral spins
+- [ ] Verify mobile/desktop, tests and commit
+- [ ] Native TON payment verification labeled GRAM; user delegated spin pricing and reward probability design

@@ -16,6 +16,7 @@ export function TaskSection({ coinPrice }: { coinPrice: number | null }) {
   const ads = useAds("tasks");
   return (
     <div className="task-list illustrated-tasks">
+      <TaskCampaign />
       <div className="task-row">
         <div>
           <strong>Watch an ad</strong>
@@ -55,7 +56,6 @@ export function TaskSection({ coinPrice }: { coinPrice: number | null }) {
           New community tasks will appear here.
         </p>
       )}
-      <TaskCampaign />
     </div>
   );
 }

@@ -57,11 +57,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
               <Heatwave
                 colors={colors}
                 speed={reduced ? 0 : 0.55}
-                grain={0.015}
-                heat={0.9}
+                grain={0.08}
+                heat={0.55}
                 opacity={1}
                 intro={false}
-                mouseInteraction={!reduced}
+                mouseInteraction={false}
               />
             )}
           </Suspense>

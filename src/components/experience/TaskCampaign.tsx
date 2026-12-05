@@ -21,9 +21,8 @@ export function TaskCampaign() {
           localStorage.setItem("ceyo-campaign-draft", JSON.stringify(Object.fromEntries(data)));
           setSaved(true);
         }}>
-          <label>Title<input name="title" required maxLength={120} /></label>
           <label>Link<input name="url" type="url" required /></label>
-          <label>Type<select name="kind"><option>Channel</option><option>App</option><option>X account</option><option>Referral</option><option>Ads</option><option>Payment</option></select></label>
+          
           <Button type="submit" className="primary-action">Save draft</Button>
         </form>}
       </DrawerContent>

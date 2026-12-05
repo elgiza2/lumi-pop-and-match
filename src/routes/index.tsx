@@ -34,7 +34,7 @@ function HomePage() {
     </section>
     <Countdown />
     <div className="home-utility-grid">
-      {([{ to: "/pass", label: "Pass", Icon: Ticket }, { to: "/characters", label: "Characters", Icon: Sparkles }, { to: "/ranks", label: "Contest", Icon: Trophy }, { to: "/games", label: "Games", Icon: Users }] as const).map(({to,label,Icon}) => <Button asChild variant="ghost" key={to}><Link to={to}><Icon />{label}</Link></Button>)}
+      {([{ to: "/pass", label: "Pass", Icon: Ticket }, { to: "/characters", label: "Characters", Icon: Sparkles }, { to: "/ranks", label: "Contest", Icon: Trophy }] as const).map(({to,label,Icon}) => <Button asChild variant="ghost" key={to}><Link to={to}><Icon />{label}</Link></Button>)}
     </div>
   </AppScreen>;
 }
