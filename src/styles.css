@@ -2630,3 +2630,63 @@ body { font-feature-settings: "ss01", "cv11"; }
 .campaign-tiers em { display: flex; align-items: center; gap: .3rem; margin-top: .25rem; font-style: normal; font-size: .8rem; color: var(--primary); }
 .campaign-live { text-align: center; font-weight: 700; padding: 1rem; }
 .podium-prize { display: inline-flex; align-items: center; gap: .25rem; margin-top: .3rem; padding: .2rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 800; background: color-mix(in oklab, var(--primary) 18%, transparent); color: var(--foreground); }
+
+/* ===== Home v3 / iOS groups / gold pass ===== */
+.home-v3 { display: flex; flex-direction: column; gap: 1.25rem; padding-bottom: 1rem; }
+.home-profile { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .75rem; }
+.home-profile strong { display: block; font-size: 1.05rem; }
+.home-profile small { display: inline-flex; align-items: center; gap: .3rem; color: var(--muted-foreground); font-size: .85rem; }
+.home-profile small svg { width: 1rem; height: 1rem; }
+.home-profile small.is-verified svg { color: var(--primary); }
+.home-avatar { width: 3rem; height: 3rem; border-radius: 999px; object-fit: cover; display: grid; place-items: center; font-weight: 800; background: color-mix(in oklab, var(--primary) 25%, var(--card)); }
+.home-settings { width: 3rem !important; height: 3rem !important; border-radius: 999px; background: color-mix(in oklab, var(--card) 80%, transparent); border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); }
+.home-balance { text-align: center; display: flex; flex-direction: column; align-items: center; gap: .4rem; }
+.home-balance p { color: var(--muted-foreground); font-size: 1rem; }
+.home-balance h1 { display: flex; align-items: center; gap: .6rem; font-size: clamp(2.8rem, 13vw, 4rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.home-balance h1 img { width: .95em; height: .95em; object-fit: contain; filter: drop-shadow(0 6px 18px color-mix(in oklab, var(--primary) 45%, transparent)); }
+.home-mine-pill { margin-top: .5rem; border-radius: 999px; padding-inline: 1.25rem; height: 2.5rem; background: linear-gradient(135deg, #1e3fd8, #38bdf8); color: #fff; font-weight: 700; }
+.home-actions { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .5rem; }
+.home-action { display: flex; flex-direction: column; align-items: center; gap: .45rem; font-size: .85rem; font-weight: 600; color: var(--foreground); transition: transform 200ms; }
+.home-action:active { transform: scale(.93); }
+.home-action span { width: 3.6rem; height: 3.6rem; border-radius: 999px; display: grid; place-items: center; background: color-mix(in oklab, var(--card) 85%, transparent); border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent); color: #38bdf8; }
+.home-action svg { width: 1.5rem; height: 1.5rem; }
+.whitelist-card { display: flex; justify-content: space-between; align-items: flex-end; padding: 1.1rem 1.25rem; border-radius: 26px; background: color-mix(in oklab, var(--card) 85%, transparent); border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent); }
+.whitelist-card small { display: block; color: var(--muted-foreground); font-size: .85rem; margin-bottom: .25rem; }
+.whitelist-card strong { display: inline-flex; align-items: center; gap: .4rem; font-size: 1.6rem; font-weight: 800; }
+.whitelist-card em { font-style: normal; font-size: 1rem; }
+.whitelist-card .text-right strong { font-size: 1.3rem; }
+.whitelist-card .text-right svg { width: 1.1rem; }
+.promo-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
+.promo-card { position: relative; overflow: hidden; aspect-ratio: 1 / 1.05; border-radius: 26px; padding: 1rem; display: flex; flex-direction: column; align-items: flex-start; text-align: left; color: #fff; isolation: isolate; transition: transform 220ms; }
+.promo-card:active { transform: scale(.97); }
+.promo-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.promo-chip { padding: .25rem .65rem; border-radius: 999px; font-size: .78rem; font-weight: 700; background: rgb(255 255 255 / .16); backdrop-filter: blur(10px); }
+.promo-card h3 { margin-top: auto; font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
+.promo-btn { margin-top: .6rem; display: inline-flex; align-items: center; gap: .15rem; padding: .4rem .85rem; border-radius: 999px; background: #fff; color: #0b0b12; font-weight: 700; font-size: .85rem; }
+.promo-btn svg { width: 1rem; height: 1rem; }
+.promo-sub { margin-top: .35rem; font-size: .78rem; opacity: .8; }
+.ios-label { margin: 1.4rem 1rem .5rem; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); }
+.ios-group { border-radius: 24px; overflow: hidden; background: color-mix(in oklab, var(--card) 88%, transparent); border: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent); }
+.ios-row { width: 100%; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .85rem; padding: .85rem 1rem; text-align: left; position: relative; }
+.ios-row + .ios-row::before { content: ""; position: absolute; top: 0; left: 3.9rem; right: 0; height: 1px; background: color-mix(in oklab, var(--foreground) 8%, transparent); }
+.ios-icon { width: 2.3rem; height: 2.3rem; border-radius: 12px; display: grid; place-items: center; color: #fff; overflow: hidden; }
+.ios-icon img { width: 100%; height: 100%; object-fit: cover; }
+.ios-icon svg { width: 1.2rem; height: 1.2rem; }
+.tone-blue { background: #1e7bff; } .tone-sky { background: #38bdf8; } .tone-violet { background: #8b5cf6; } .tone-indigo { background: #4f46e5; } .tone-gray { background: #6b7280; }
+.ios-text strong { display: block; font-weight: 600; } .ios-text small { display: block; color: var(--muted-foreground); font-size: .82rem; text-transform: capitalize; }
+.ios-chevron { width: 1rem; color: var(--muted-foreground); }
+.ios-value { font-weight: 800; font-size: 1.1rem; }
+.ios-pill { border-radius: 999px; height: 2.2rem; padding-inline: 1.1rem; background: color-mix(in oklab, #1e7bff 25%, transparent); color: #4da3ff; font-weight: 700; }
+.ios-done { width: 1.8rem; height: 1.8rem; border-radius: 999px; display: grid; place-items: center; background: #1e7bff; color: #fff; } .ios-done svg { width: 1rem; }
+.settings-sheet .ios-group { margin-top: 1rem; }
+.page-title h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -.03em; } .page-title p { color: var(--muted-foreground); margin-bottom: 1.2rem; }
+.gold-pass { margin-inline: auto; max-width: 22rem; text-align: center; padding: 1.6rem 1.2rem 1.4rem; border-radius: 30px; background: radial-gradient(circle at 50% 35%, #26262b, #0d0d10 70%) padding-box, linear-gradient(140deg, #fff1c1, #e3a93b 40%, #9a6512 75%, #f5cf74) border-box; border: 2px solid transparent; box-shadow: 0 20px 60px -20px rgb(227 169 59 / .45); }
+.gold-pass-brand { letter-spacing: .4em; font-weight: 800; font-size: .9rem; background: linear-gradient(90deg, #f5cf74, #e3a93b); background-clip: text; color: transparent; }
+.gold-pass h2 { font-size: 1.85rem; font-weight: 900; letter-spacing: -.02em; margin: .3rem 0 1rem; }
+.gold-pass img { margin-inline: auto; width: 7rem; height: 7rem; object-fit: contain; animation: pass-float 4s ease-in-out infinite; }
+@keyframes pass-float { 50% { transform: translateY(-6px) rotate(-3deg); } }
+.gold-pass-number { margin-top: 1rem; font-size: 2.2rem; font-weight: 900; color: var(--muted-foreground); } .gold-pass-number b { margin-right: .3rem; } .gold-pass-number .dots { letter-spacing: .2em; }
+.gold-pass-status { margin-top: .4rem; font-weight: 700; background: linear-gradient(90deg, #f5cf74, #e3a93b); background-clip: text; color: transparent; }
+.invite-hero { text-align: center; } .invite-hero img { width: 11rem; height: 11rem; margin: 0 auto 1rem; border-radius: 32px; object-fit: cover; }
+.invite-hero h1 { font-size: 2rem; font-weight: 800; } .invite-hero p { color: var(--muted-foreground); margin-bottom: 1.2rem; }
+.invite-actions { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .6rem; margin-top: 1rem; }

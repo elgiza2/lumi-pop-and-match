@@ -57,3 +57,6 @@ use the editor.
 - Spin prizes are selected server-side; referral spins are consumed once per verified referral, and the browser only animates committed results.
 - Use the shared CharacterMark glyph for companion navigation and shortcuts, keeping character identity consistent without extra WebGL instances.
 - Keep homepage artwork shared with destination pages through asset pointers; presentation-only changes must preserve mining and payment authorization.
+- The app background is React Bits GradientASCII mounted once in ThemeProvider (lazy, client-only); it replaced Heatwave.
+- Paid task campaigns publish straight into lumi_tasks inside ceyo_settle_order, so a task appears only after network-verified payment.
+- The free character is defined once as FREE_CHARACTER in character-purchase.ts; server ownership checks use it.

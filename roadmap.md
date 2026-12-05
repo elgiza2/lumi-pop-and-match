@@ -123,3 +123,12 @@
 - [x] Refine home layout with coordinated blue-violet artwork and working navigation
 - [x] Present a clean background-free gold Pass and polish character feature icons
 - [x] Check mobile/desktop pages, character gestures, artwork loading and relevant tests
+
+## My Age-style home, Pass and Fabric characters
+- [x] New home, settings sheet, story share, full Friends page; Pass in gold card style
+- [x] Top: removed split text and image, TON prizes 5000/3000/2000 beside winners
+- [x] Characters: Fabric, Ghost free, big upgrade figures, smooth switching
+- [x] Add task with name, link and audience tiers; publishes after confirmed payment
+- [x] GradientASCII background; ghost icon in app, wallet and bot; new /start image and coin
+- [ ] Connect mining.ceyo.app — domain is held by another Lovable workspace and must be released first
+- [ ] Character upgrades are shown but not yet applied to mining or spins
