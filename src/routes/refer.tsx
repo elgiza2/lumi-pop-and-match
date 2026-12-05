@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Users, ListChecks, Send, Copy, Check, ChevronRight } from "lucide-react";
 import { AppScreen } from "@/components/gram/AppScreen";
-import { PageHeader } from "@/components/experience/PageHeader";
 import { TaskSection } from "@/components/experience/TaskSection";
 import { Button } from "@/components/ui/button";
 import { useReferrals } from "@/hooks/use-referrals";
@@ -15,10 +14,7 @@ import { toast } from "sonner";
 import { Companion } from "@/components/experience/Companion";
 export const Route = createFileRoute("/refer")({
   head: () =>
-    experienceHead(
-      "Friends & Tasks",
-      "Invite your friends and complete community tasks to earn LUMI.",
-    ),
+    experienceHead("Earn", "Invite your friends and complete community tasks to earn LUMI."),
   loader: ({ context }) => context.queryClient.ensureQueryData(pricesQuery),
   component: ReferPage,
 });
@@ -40,19 +36,23 @@ function ReferPage() {
   };
   return (
     <AppScreen>
-      <PageHeader title="Friends & tasks" subtitle="Good things are better together." />
-      <div className="segmented-control" role="tablist" aria-label="Friends and tasks">
+      <div className="earn-tabs" role="tablist" aria-label="Referrals and tasks" data-tab={tab}>
+        <span className="earn-tab-indicator" aria-hidden="true" />
         <Button
           role="tab"
+          id="referrals-tab"
+          aria-controls="earn-panel"
           aria-selected={tab === "friends"}
           variant="ghost"
           className={tab === "friends" ? "selected" : ""}
           onClick={() => setTab("friends")}
         >
-          <Users /> Friends
+          <Users /> Referrals
         </Button>
         <Button
           role="tab"
+          id="tasks-tab"
+          aria-controls="earn-panel"
           aria-selected={tab === "tasks"}
           variant="ghost"
           className={tab === "tasks" ? "selected" : ""}
@@ -61,20 +61,25 @@ function ReferPage() {
           <ListChecks /> Tasks
         </Button>
       </div>
-      <section role="tabpanel" data-enter>
+      <section
+        key={tab}
+        id="earn-panel"
+        role="tabpanel"
+        aria-labelledby={tab === "friends" ? "referrals-tab" : "tasks-tab"}
+        className="earn-panel"
+      >
         {tab === "tasks" ? (
           <TaskSection coinPrice={prices.coin} />
         ) : (
           <>
-            <div className="referral-offer mt-7">
+            <div className="referral-offer earn-offer">
               <div className="friends-companions">
                 <Companion type="clover" size={128} />
                 <Companion type="flower" size={150} />
                 <Companion type="star" size={128} />
               </div>
               <h2>${REFERRAL_USD}</h2>
-              <h3>For every qualified friend</h3>
-              <p>Earn rewards in LUMI. Grow together.</p>
+              <h3>Per qualified referral</h3>
             </div>
             <div className="flex gap-3">
               <Button
@@ -88,7 +93,7 @@ function ReferPage() {
                   );
                 }}
               >
-                <Send /> Invite friends
+                <Send /> Invite
               </Button>
               <Button
                 variant="secondary"
@@ -118,7 +123,7 @@ function ReferPage() {
                 <small>LUMI earned</small>
               </div>
             </div>
-            <h2 className="section-label">YOUR FRIENDS</h2>
+            <h2 className="section-label">YOUR REFERRALS</h2>
             {referrals.data?.friends.length ? (
               <div className="feature-rows">
                 {referrals.data.friends.map((friend, i) => (
@@ -137,8 +142,7 @@ function ReferPage() {
             ) : (
               <div className="empty-ranking">
                 <Users className="mx-auto mb-4 size-7 text-muted-foreground" />
-                <h3>A good start is a friend</h3>
-                <p>Your invited friends will appear here.</p>
+                <h3>No referrals yet</h3>
               </div>
             )}
             {!referrals.inTelegram && (

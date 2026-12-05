@@ -1,22 +1,42 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { House, Trophy, Ticket, Users, Sparkles } from "lucide-react";
+import { House, Trophy, Ticket, Users, Sparkles, ChevronDown } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 const items = [
   { to: "/", label: "Mine", icon: House },
   { to: "/ranks", label: "Top", icon: Trophy },
   { to: "/pass", label: "Pass", icon: Ticket },
-  { to: "/refer", label: "Friends", icon: Users },
+  { to: "/refer", label: "Earn", icon: Users },
   { to: "/characters", label: "Characters", icon: Sparkles },
 ] as const;
 export function BottomNav() {
   const { pathname } = useLocation();
   const path = pathname === "/index" ? "/" : pathname;
+  const characterPage = path === "/characters";
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => setExpanded(false), [path]);
+  const collapsed = characterPage && !expanded;
   const activeIndex = items.findIndex(
     (item) => item.to === path || (item.to === "/refer" && path === "/tasks"),
   );
   return (
-    <nav aria-label="Main navigation" className="stone-dock-wrap">
-      <div className="stone-dock">
+    <nav
+      aria-label="Main navigation"
+      className={`stone-dock-wrap character-dock ${collapsed ? "is-collapsed" : ""}`}
+    >
+      {collapsed && (
+        <Button
+          variant="secondary"
+          size="icon"
+          className="dock-toggle"
+          aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}
+          aria-expanded={!collapsed}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {collapsed ? <Sparkles /> : <ChevronDown />}
+        </Button>
+      )}
+      <div className="stone-dock" inert={collapsed}>
         {activeIndex >= 0 && (
           <span
             aria-hidden="true"
@@ -27,12 +47,36 @@ export function BottomNav() {
         <ul className="relative grid grid-cols-5">
           {items.map((item, i) => (
             <li key={item.to}>
-              <Button asChild variant="ghost" className="dock-link" data-active={activeIndex === i}>
-                <Link to={item.to} activeOptions={{ exact: true }} aria-label={item.label}>
-                  <item.icon className="size-5" />
+              {characterPage && expanded && item.to === "/characters" ? (
+                <Button
+                  variant="ghost"
+                  className="dock-link"
+                  data-active="true"
+                  aria-label="Collapse navigation"
+                  aria-expanded="true"
+                  onClick={() => setExpanded(false)}
+                >
+                  <ChevronDown className="size-5" />
                   <span>{item.label}</span>
-                </Link>
-              </Button>
+                </Button>
+              ) : (
+                <Button
+                  asChild
+                  variant="ghost"
+                  className="dock-link"
+                  data-active={activeIndex === i}
+                >
+                  <Link
+                    to={item.to}
+                    activeOptions={{ exact: true }}
+                    aria-label={item.label}
+                    tabIndex={collapsed ? -1 : 0}
+                  >
+                    <item.icon className="size-5" />
+                    <span>{item.label}</span>
+                  </Link>
+                </Button>
+              )}
             </li>
           ))}
         </ul>

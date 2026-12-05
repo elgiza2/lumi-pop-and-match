@@ -41,6 +41,29 @@ export const characters = [
     theme: "ghost",
     rarity: "Rare",
   },
+  { id: "cloud", name: "Nimbus", subtitle: "Light as air.", theme: "nimbus", rarity: "Epic" },
+  { id: "cat", name: "Mochi", subtitle: "Always curious.", theme: "mochi", rarity: "Epic" },
+  {
+    id: "droid",
+    name: "Orbit",
+    subtitle: "Built for tomorrow.",
+    theme: "orbit",
+    rarity: "Legendary",
+  },
+  {
+    id: "alien",
+    name: "Cosmo",
+    subtitle: "Beyond the ordinary.",
+    theme: "cosmo",
+    rarity: "Legendary",
+  },
+  {
+    id: "mech",
+    name: "Titan",
+    subtitle: "A force of nature.",
+    theme: "titan",
+    rarity: "Legendary",
+  },
 ] as const;
 export type CharacterId = (typeof characters)[number]["id"];
 export function campaignRemaining(now: number) {

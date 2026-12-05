@@ -48,3 +48,5 @@ use the editor.
 - Main navigation has five destinations; referrals and tasks share a reusable task section, and financial entitlements must not be granted by preview interactions.
 - Campaign countdowns use a fixed shared start timestamp, never a per-visitor start, so reloads preserve the listing deadline.
 - Render avatars through the shared client-only Companion boundary using the library's native palette; background colors must not darken character artwork.
+- Character browsing uses full-slide Embla gestures; purchase presentation stays separate from verified ownership and mining rewards to prevent preview purchases granting entitlements.
+- Keep the root navigation mounted and collapse it only on the character screen; shared task artwork and actions must remain consistent on both task destinations.

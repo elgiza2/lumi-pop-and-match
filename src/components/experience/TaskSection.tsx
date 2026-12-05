@@ -8,16 +8,20 @@ import { TASK_USD, usdToCoins } from "@/lib/mining";
 import { haptic, openTelegramLink } from "@/lib/telegram";
 import type { GramTask } from "@/lib/tasks";
 import { toast } from "sonner";
+import { rewardImages } from "@/lib/reward-images";
 export function TaskSection({ coinPrice }: { coinPrice: number | null }) {
   const { state, completeTaskReward } = useMining();
-  const { tasks } = useTasks();
+  const { tasks, error, isLoading } = useTasks();
   const reward = usdToCoins(TASK_USD, coinPrice);
   const ads = useAds("tasks");
   return (
-    <div className="task-list">
+    <div className="task-list illustrated-tasks">
       <div className="task-row">
-        <span className="row-icon gold">
-          <Play />
+        <span className="task-art">
+          <img src={rewardImages.coin.url} alt="" />
+          <span>
+            <Play />
+          </span>
         </span>
         <div>
           <strong>Watch an ad</strong>
@@ -25,13 +29,13 @@ export function TaskSection({ coinPrice }: { coinPrice: number | null }) {
         </div>
         <Button
           variant="secondary"
-          className="rounded-full text-primary"
+          className="task-go"
           size="sm"
           disabled={ads.busy}
           onClick={() => ads.showAd().catch((e) => toast.error(e.message))}
         >
           {ads.busy ? <Loader2 className="animate-spin" /> : <Play />}
-          {ads.busy ? "Loading" : "Watch"}
+          {ads.busy ? "Loading" : "Go"}
         </Button>
       </div>
       {tasks.map((task) => (
@@ -43,7 +47,17 @@ export function TaskSection({ coinPrice }: { coinPrice: number | null }) {
           onComplete={() => completeTaskReward(task.id, reward)}
         />
       ))}
-      {tasks.length === 0 && (
+      {isLoading && (
+        <div role="status" className="task-loading">
+          <Loader2 className="animate-spin" /> Loading tasks
+        </div>
+      )}
+      {error && (
+        <p role="alert" className="py-6 text-sm text-destructive">
+          Could not load community tasks.
+        </p>
+      )}
+      {!isLoading && !error && tasks.length === 0 && (
         <p className="py-6 text-center text-sm text-muted-foreground">
           New community tasks will appear here.
         </p>
@@ -70,8 +84,21 @@ function TaskRow({
   }, [phase]);
   return (
     <div className="task-row">
-      <span className="row-icon">
-        <Send />
+      <span className="task-art" data-kind={task.kind}>
+        <img
+          src={
+            (task.kind === "channel"
+              ? rewardImages.plane
+              : task.kind === "group"
+                ? rewardImages.gift
+                : rewardImages.rig
+            ).url
+          }
+          alt=""
+        />
+        <span>
+          <Send />
+        </span>
       </span>
       <div>
         <strong>{task.title}</strong>
@@ -80,7 +107,7 @@ function TaskRow({
       <Button
         variant="secondary"
         size="sm"
-        className="rounded-full text-primary"
+        className="task-go"
         disabled={done || phase === "checking" || reward <= 0}
         onClick={() => {
           haptic("light");
@@ -92,7 +119,7 @@ function TaskRow({
         }}
       >
         {done ? <Check /> : phase === "checking" ? <Clock /> : <ArrowUpRight />}
-        {done ? "Done" : phase === "checking" ? "Checking" : phase === "ready" ? "Claim" : "Open"}
+        {done ? "Done" : phase === "checking" ? "Checking" : phase === "ready" ? "Claim" : "Go"}
       </Button>
     </div>
   );

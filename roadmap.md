@@ -87,3 +87,11 @@
 - [x] Make Heatwave visible and verify genuine animated avatars
 - [x] Replace card artwork and verify small phone and desktop layouts
 - [x] Run relevant tests, inspect preview and commit frontend-only changes
+
+## Characters and Earn refinement
+- [x] Full-page character swipe, minimal feature icons and improved character selector
+- [x] Collapsible character-page navigation and paid-character purchase presentation
+- [x] Rename Friends to Earn and redesign animated referrals/tasks tabs with task artwork and Go actions
+- [x] Verify mobile/desktop interactions and relevant tests, then commit
+- [ ] Activate character purchases and actual abilities — deferred with database work; catalogue remains display-only
+- [x] Expand character collection with paid prices spanning 3–5000 GRAM and varied display-only abilities
